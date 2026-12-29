@@ -12,7 +12,7 @@ export function canvas(w,h=w){
 }
 export async function preload(i){
   const img=new Image()
-  img.src='media/'+strips[i]+'.webp'
+  img.src=new URL('media/'+strips[i]+'.webp',import.meta.url)
   await img.decode()
   sheets[i]=img
 }

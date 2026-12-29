@@ -39,3 +39,15 @@ change the composition or save a signed print.
 - `photo/fonts/` contains Google Fonts copies of Anybody (semi-condensed 600,
   upright and italic, Latin) and Instrument Serif, plus the SIL Open Font Licenses.
   The shutter sound is a generated effect.
+
+## Local Made with AI sketch
+
+This checkout adds a How it works entry to each Versions menu. To try the sketch,
+run `python3 -m http.server 8108 --bind 127.0.0.1` in this directory and open
+[the contact sheets](http://127.0.0.1:8108/photo/?how) or
+[the halftone](http://127.0.0.1:8108/?how).
+
+`making.js` and `making.css` contain the explorer. It reuses the actual frames
+and descriptions from the sitting. Each row represents one generated sheet.
+`prompts.json` holds the four original prompts, in sheet order. The reader
+inserts paragraph breaks for legibility. Copy prompt uses the original text.

@@ -1,0 +1,221 @@
+@font-face {
+  font-family: Anybody;
+  src: url(photo/fonts/anybody.woff2) format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+.open-making, #making button {
+  appearance: none;
+  border: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  font: inherit;
+  letter-spacing: inherit;
+  color: inherit;
+  cursor: pointer;
+  min-height: 44px;
+  gap: 7px;
+}
+#making [hidden], .open-making[hidden] { display: none !important; }
+.modes nav .open-making {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 10px 0;
+  margin-top: 4px;
+  border-top: 1px solid #ddd;
+  font-size: 13px;
+  border-radius: 0;
+  color: #606060;
+}
+.modes .open-making span {display:flex;align-items:center;gap:6px;color:#111}
+#making svg, .open-making svg {
+  flex: none;
+  width: 19px;
+  height: 19px;
+  display: block;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#content footer {margin-top: 46px}
+#content footer .open-making, #about .open-making {text-decoration: underline;text-underline-offset:3px}
+body:has(#making[open]) {overflow:hidden}
+#making {
+  --accent:#c6371d;
+  --edge:clamp(22px,3.2vw,48px);
+  width: min(1060px,94vw);
+  max-width: 100%;
+  max-height: 93dvh;
+  margin: auto;
+  padding: 0 var(--edge) var(--edge);
+  border: 0;
+  background: #fff;
+  color: #151515;
+  font: 400 16px/1.42 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+  letter-spacing: -.022em;
+  text-align: left;
+  overscroll-behavior: contain;
+  -webkit-font-smoothing: antialiased;
+}
+#making::backdrop {background:#0a0a0ab0;backdrop-filter:blur(9px)}
+#making :focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+#making .making-bar, #making .making-bar>div, #making .study-label, #making figcaption,
+#making .frame-nav, #making .prompt-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+#making #making-title:focus, #making #prompt-title:focus {outline:none}
+#making .making-bar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  border-bottom: 1px solid #ddd;
+  min-height: 68px;
+  margin-bottom: clamp(22px,3vw,36px);
+  background: #fff;
+  font-size: 15px;
+  font-weight: 550;
+}
+#making .making-bar>div {gap:11px}
+#making .red-dot {width:10px;height:10px;border-radius:50%;background:#e43d20}
+#making .slash {color:#bbb}
+#making .which {font-weight:400;color:#5b5b5b}
+#making #close-making {width:44px;margin-right:-10px}
+#close-making svg {width:24px;height:24px}
+#making .making-body {
+  display:grid;
+  grid-template-columns: 1.08fr 1fr;
+  grid-template-rows: auto auto 1fr;
+  column-gap: clamp(32px,4vw,70px);
+  grid-template-areas:"viewer title" "viewer copy" "viewer studies";
+}
+#making h2,#making h3 {
+  font: 600 clamp(44px,5.2vw,64px)/.95 Anybody, sans-serif;
+  letter-spacing: -.037em;
+  margin: 0;
+  text-wrap: balance;
+}
+#making h2 { grid-area:title; }
+#making .making-copy { grid-area:copy; }
+#making p {margin:14px 0 0; font: inherit;letter-spacing:inherit;max-width:47ch}
+#making .viewer {grid-area:viewer;margin:0;align-self:center;min-width:0}
+#making .still {
+  position:relative;
+  width:100%;
+  overflow:hidden;
+  aspect-ratio:1;
+  background:#ddd;
+}
+#making .still > * {display:block;width:100%;height:100%;object-fit:cover}
+#making .still.enlarged > * {transform:scale(3.8);transform-origin:48% 43%}
+#making figcaption {margin-top:10px;font-size:14px;font-weight:500}
+#making #compare {gap:9px}
+#making #compare img {width:32px;height:32px;object-fit:cover;border-radius:2px}
+#making #compare[aria-pressed=true] {color:var(--accent)}
+#making #compare[aria-pressed=true] img {outline:2px solid;outline-offset:2px}
+#making .frame-nav {gap:4px;margin-right:-9px}
+#making .frame-nav button {width:44px}
+#making .frame-nav svg {width:22px;height:22px}
+#making #frame-number {font:13px/1.2 "SFMono-Regular",Menlo,monospace;letter-spacing:0}
+#making .studies,#making .profile-study {grid-area:studies;align-self:end}
+#making .profile-study {margin-top:22px}
+#making .study-label {margin-top:8px;font-size:14px;font-weight:550}
+#making #play-studies svg {fill:currentColor;width:15px;height:15px}
+#making #frames {display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
+#making #frames button {min-height:0;width:100%;aspect-ratio:1;position:relative}
+#making #frames canvas {display:block;width:100%;height:100%}
+#making #frames [aria-pressed=true] {outline:3px solid var(--accent);outline-offset:0;box-shadow:inset 0 0 0 2px white}
+#making #frames button:focus-visible {outline:2px solid black;outline-offset:2px;z-index:1}
+#making #read-prompt,#making .profile-study > * {
+  width:100%;
+  font-size:15px;
+  font-weight:500;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-top:1px solid #dadada;
+  padding-block:13px;
+  text-decoration:none;
+}
+#making #read-prompt {margin-top:18px;padding-bottom:0}
+#making .profile-study > * {padding-block:20px}
+#making .profile-study a {color:inherit}
+#making.reading .making-body {grid-template-areas:"viewer prompt";grid-template-rows:auto}
+#making.reading :is(.studies,.making-copy,h2) {display:none}
+#making #prompt {grid-area:prompt;display:flex;flex-direction:column;min-height:0;position:relative}
+#making .prompt-scroll {position:relative;min-height:0;flex:1}
+#making .prompt-bar {margin:-10px 0 18px;font-size:14px;font-weight:500}
+#making #copy-prompt {text-decoration:underline;text-underline-offset:3px}
+#making h3 {font-size:44px;margin-block:0 16px}
+#making #prompt-text {
+  position:absolute;
+  inset:0;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  font: 14px/1.57 "SFMono-Regular",Menlo,monospace;
+  letter-spacing:-.02em;
+  padding-right:14px;
+  white-space:pre-wrap;
+}
+#making .making-status {position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px}
+@media(hover:hover){
+  #making button:hover,#making a:hover,.modes .open-making:hover span {color:var(--accent,#c6371d)}
+  #making #frames button:hover {outline:2px solid #171717}
+}
+@media(max-width:940px) and (min-width:761px){
+  #making .making-body {grid-template-columns:1fr 1fr;gap:0 28px}
+  #making .viewer {align-self:center}
+  #making p {font-size:15px}
+  #making #frames {gap:4px}
+}
+@media(min-width:761px) and (max-height:820px){
+  #making {--edge:clamp(20px,3.3svh,28px);width:min(94vw,990px)}
+  #making .making-bar {min-height:54px;margin-bottom:var(--edge)}
+  #making h2 {font-size:clamp(40px,6.8svh,54px)}
+  #making .making-body {column-gap:4vw}
+  #making p {margin-top:10px;font-size:15px}
+  #making #read-prompt {margin-top:12px}
+  #making .study-label {margin-top:0}
+}
+@media(max-width:760px){
+  #making {
+    width:100%;
+    height:100dvh;
+    max-height:100dvh;
+    padding-bottom:calc(36px + env(safe-area-inset-bottom));
+    padding-top:env(safe-area-inset-top);
+  }
+  #making .making-bar {min-height:60px;margin:0 0 22px;font-size:14px}
+  #making .making-bar>div {gap:8px}
+  #making .making-body {
+    max-width:460px;
+    margin-inline:auto;
+    grid-template-columns:100%;
+    grid-template-rows:auto;
+    grid-template-areas:"title" "viewer" "studies" "copy";
+  }
+  #making h2 {font-size:clamp(30px,9.4vw,50px);margin-bottom:20px}
+  #making h2 br {display:none}
+  #making .viewer {width:min(100%,44svh);justify-self:center}
+  #making figcaption {margin-top:4px}
+  #making .study-label {margin-top:0}
+  #making #frames {gap:4px}
+  #making #read-prompt {margin:14px 0 0;padding-block:12px}
+  #making .profile-study {margin:10px 0 0}
+  #making .profile-study > * {padding-block:14px}
+  #making.reading .making-body {grid-template-areas:"prompt"}
+  #making.reading .viewer {display:none}
+  #making #prompt-text {position:static;overflow:visible;padding:0}
+  #making .prompt-bar {position:sticky;top:59px;background:white;margin-bottom:14px;border-bottom:1px solid #ddd}
+}
+@media(max-width:365px){
+  #making {--edge:16px}
+  #making .making-bar {font-size:13px}
+}

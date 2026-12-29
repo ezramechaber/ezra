@@ -264,9 +264,9 @@ function showDialog(dialog){
   dialog.scrollTop=0
   keepTime()
 }
+document.addEventListener('close',keepTime,true)
 for(const d of document.querySelectorAll('dialog')){
   d.querySelectorAll('.exit').forEach(x=>x.onclick=()=>d.close())
-  d.onclose=keepTime
   d.onclick=e=>{
     if(e.target!==d)return
     const r=d.getBoundingClientRect()
