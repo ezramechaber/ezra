@@ -177,11 +177,11 @@ export function printEdition(shots,design){
   }
   ctx.restore()
   ctx.fillStyle='#bbbbbb';ctx.fillRect(90,1302,2220,2)
-  ctx.fillStyle='#191919';ctx.font='56px Instrument, Georgia, serif'
+  ctx.fillStyle='#191919';ctx.font='600 50px Anybody, Helvetica, sans-serif'
   ctx.fillText('Photographs by',90,1400)
   const pos=ctx.measureText('Photographs by ').width+93
-  ctx.font='italic 56px Instrument, Georgia, serif'
-  ctx.fillText(by(),pos,1400,1270)
+  ctx.font='italic 600 50px Anybody, Helvetica, sans-serif'
+  ctx.fillText(by(),pos,1400,1650-pos)
   ctx.font='30px monospace';ctx.textAlign='right'
   ctx.fillText('EZRA MECHABER   /   BROOKLYN, NY',2310,1395)
   ctx.textAlign='left'

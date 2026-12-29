@@ -61,7 +61,6 @@ function setPaused(value){
 function seek(dir){
   if(!loaded||mode!=='sitting')return
   const n=(subject.n+dir+label.length)%label.length
-  if(!reels[reel].some(b=>b[0]===n))reel=reels.findIndex(arr=>arr.some(b=>b[0]===n))
   step=reels[reel].findIndex(b=>b[0]===n)
   project(n)
   setPaused(true)
@@ -155,7 +154,6 @@ view.onpointermove=e=>{
     if(s.z===1){
       const next=(s.n-Math.round(dx/Math.max(19,b.width/18))+36)%36
       if(next!==subject.n && next>=0 && ready(next)){
-        reel=reels.findIndex(arr=>arr.some(beat=>beat[0]===next))
         step=reels[reel].findIndex(beat=>beat[0]===next)
         project(next)
         setPaused(true)
