@@ -106,7 +106,6 @@ body:has(#making[open]) {overflow:hidden}
   background:#ddd;
 }
 #making .still > * {display:block;width:100%;height:100%;object-fit:cover}
-#making .still.enlarged > * {transform:scale(3.8);transform-origin:48% 43%}
 #making figcaption {margin-top:10px;font-size:14px;font-weight:500}
 #making #compare {gap:9px}
 #making #compare img {width:32px;height:32px;object-fit:cover;border-radius:2px}
@@ -116,8 +115,7 @@ body:has(#making[open]) {overflow:hidden}
 #making .frame-nav button {width:44px}
 #making .frame-nav svg {width:22px;height:22px}
 #making #frame-number {font:13px/1.2 "SFMono-Regular",Menlo,monospace;letter-spacing:0}
-#making .studies,#making .profile-study {grid-area:studies;align-self:end}
-#making .profile-study {margin-top:22px}
+#making .studies {grid-area:studies;align-self:end}
 #making .study-label {margin-top:8px;font-size:14px;font-weight:550}
 #making #play-studies svg {fill:currentColor;width:15px;height:15px}
 #making #frames {display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px}
@@ -125,7 +123,7 @@ body:has(#making[open]) {overflow:hidden}
 #making #frames canvas {display:block;width:100%;height:100%}
 #making #frames [aria-pressed=true] {outline:3px solid var(--accent);outline-offset:0;box-shadow:inset 0 0 0 2px white}
 #making #frames button:focus-visible {outline:2px solid black;outline-offset:2px;z-index:1}
-#making #read-prompt,#making .profile-study > * {
+#making #read-prompt {
   width:100%;
   font-size:15px;
   font-weight:500;
@@ -133,11 +131,9 @@ body:has(#making[open]) {overflow:hidden}
   align-items:center;
   justify-content:space-between;
   border-top:1px solid #dadada;
-  padding-block:13px;
-  text-decoration:none;
+  padding-top:13px;
+  margin-top:18px;
 }
-#making #read-prompt {margin-top:18px;padding-bottom:0}
-#making .profile-study > * {padding-block:20px}
 #making.reading .making-body {grid-template-areas:"viewer prompt";grid-template-rows:auto}
 #making.reading :is(.studies,.making-copy,h2) {display:none}
 #making #prompt {grid-area:prompt;display:flex;flex-direction:column;min-height:0;position:relative}
@@ -199,8 +195,6 @@ body:has(#making[open]) {overflow:hidden}
   #making .study-label {margin-top:0}
   #making #frames {gap:4px}
   #making #read-prompt {margin:14px 0 0;padding-block:12px}
-  #making .profile-study {margin:10px 0 0}
-  #making .profile-study > * {padding-block:14px}
   #making.reading .making-body {grid-template-areas:"prompt"}
   #making.reading .viewer {display:none}
   #making #prompt-text {position:static;overflow:visible;padding:0}

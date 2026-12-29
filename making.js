@@ -1,10 +1,8 @@
 const asset = path => new URL(path, import.meta.url).href
-const photoPage = !!document.getElementById('camera')
 const dialog = document.createElement('dialog')
 dialog.id = 'making'
 dialog.setAttribute('aria-labelledby', 'making-title')
 const credit = 'Made with AI'
-const story = photoPage ? 'Take my photo' : 'Profile'
 const graphic = d => '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+d+'"/></svg>'
 const closeIcon = graphic('M5 5l14 14M5 19 19 5')
 const nextIcon = graphic('M4 12h16M13 5l7 7-7 7')
@@ -12,7 +10,6 @@ const prevIcon = graphic('M20 12H4m7-7-7 7 7 7')
 const playIcon = graphic('M6 4l13 8-13 8Z')
 const pauseIcon = graphic('M8 5v14m8-14v14')
 const original = asset('assets/ezra.png')
-const halftone = asset('assets/ezra-halftone.png')
 const photoStory = `
   <h2 id="making-title" tabindex="-1" autofocus>One portrait,<br> 36 poses.</h2>
   <div class="making-copy">
@@ -27,34 +24,25 @@ const photoStory = `
     <div id="frames" role="group" aria-label="36 poses. Use the arrow keys to browse."></div>
     <button id="read-prompt" aria-expanded="false" aria-controls="prompt"><span>Read the prompt</span> ${nextIcon}</button>
   </div>`
-const profileStory = `
-  <h2 id="making-title" tabindex="-1" autofocus>The dots in<br> my headshot.</h2>
-  <div class="making-copy">
-    <p>That little picture next to my name is a halftone. Look closely. Where the dots crowd together, you see the shadows in my jacket. Where they thin out, you see my shirt.</p>
-    <p>I used Codex to build the Versions menu. The photo shoot pulls my résumé and links from this page, so I only edit them once.</p>
-  </div>
-  <div class="profile-study">
-    <button id="magnify">Look closer ${nextIcon}</button>
-  </div>`
 
 dialog.innerHTML = `
   <div class="making-bar">
-    <div><span class="red-dot"></span>${credit} <span class="slash">/</span> <span class="which">${story}</span></div>
+    <div><span class="red-dot"></span>${credit} <span class="slash">/</span> <span class="which">Take my photo</span></div>
     <button id="close-making" aria-label="Close how it works">${closeIcon}</button>
   </div>
   <div class="making-body">
     <figure class="viewer">
       <div class="still">
-        <img id="sample" src="${photoPage?original:halftone}" alt="${photoPage?'Original':'Halftone'} headshot of Ezra Mechaber in a dark jacket">
+        <img id="sample" src="${original}" alt="Original headshot of Ezra Mechaber in a dark jacket">
         <img id="reference" hidden src="${original}" alt="The original black-and-white portrait of Ezra, smiling in a dark suit jacket and an open white shirt">
       </div>
       <figcaption>
         <button id="compare" aria-pressed="false"><img src="${original}" alt="">Original</button>
-        ${photoPage?`<div class="frame-nav"><button id="prev-study" aria-label="Previous pose">${prevIcon}</button>
-          <span id="frame-number"></span><button id="next-study" aria-label="Next pose">${nextIcon}</button></div>`:''}
+        <div class="frame-nav"><button id="prev-study" aria-label="Previous pose">${prevIcon}</button>
+          <span id="frame-number"></span><button id="next-study" aria-label="Next pose">${nextIcon}</button></div>
       </figcaption>
     </figure>
-    ${photoPage?photoStory:profileStory}
+    ${photoStory}
     <div id="prompt" hidden>
       <div class="prompt-bar"><button id="go-back">${prevIcon} Contact sheets</button><button id="copy-prompt">Copy prompt</button></div>
       <h3 id="prompt-title" tabindex="-1"></h3>
@@ -74,21 +62,12 @@ function showOriginal(value) {
   find('#reference').hidden = !value
   find('#sample').hidden = value
   compare.setAttribute('title', value ? 'Return to the study' : 'Compare with the original headshot')
-  if (photoPage) find('#frame-number').textContent = value ? 'Source' : count(index)
+  find('#frame-number').textContent = value ? 'Source' : count(index)
 }
 compare.onclick = () => {
   stop()
   showOriginal(!originalShown)
   announce(originalShown ? 'Original headshot.' : find('#sample').alt)
-}
-if (!photoPage) {
-  find('#magnify').onclick = () => {
-    showOriginal(false)
-    const close = find('.still').classList.toggle('enlarged')
-    find('#magnify').innerHTML = close ? 'Zoom out '+prevIcon : 'Look closer '+nextIcon
-    find('#sample').alt = close ? 'A close-up of the dot pattern around Ezra’s eye and cheek.' : 'Halftone headshot of Ezra Mechaber in a dark jacket.'
-    announce(find('#sample').alt)
-  }
 }
 
 let film, prompts, frames, index = 22
@@ -98,7 +77,7 @@ const sheets = ['The sitting', 'The laugh', 'The camera', 'The duck']
 function stop() {
   clearTimeout(timer)
   timer = null
-  if (photoPage && find('#play-studies')) find('#play-studies').innerHTML = playIcon+' Play'
+  if (find('#play-studies')) find('#play-studies').innerHTML = playIcon+' Play'
 }
 function select(n, speak=true) {
   if (!frames) return
@@ -199,7 +178,7 @@ function openMaking(trigger) {
   }
   dialog.showModal()
   dialog.scrollTop=0
-  if (photoPage && !loader) {
+  if (!loader) {
     loader=buildStudies().catch(()=>{
       find('.studies').textContent='The contact sheets didn’t load. Refresh the page to try again.'
     })
@@ -208,7 +187,7 @@ function openMaking(trigger) {
 for(const menu of document.querySelectorAll('.modes nav')){
   const button=document.createElement('button')
   button.className='open-making'
-  button.innerHTML='Made with AI <span>How it works '+nextIcon+'</span>'
+  button.innerHTML=credit+' <span>How it works '+nextIcon+'</span>'
   button.setAttribute('aria-haspopup','dialog')
   button.onclick=()=>openMaking(button)
   menu.append(button)

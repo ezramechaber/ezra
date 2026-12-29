@@ -44,9 +44,9 @@ change the composition or save a signed print.
 
 ## Made with AI
 
-Open Versions and select How it works to read about the current version.
-Direct links open [the contact sheets](https://ezramechaber.com/photo/?how)
-or [the halftone](https://ezramechaber.com/?how).
+On Take my photo, open Versions and select How it works to explore
+[the contact sheets](https://ezramechaber.com/photo/?how). This option
+is available during the sitting and on the finished print layout.
 
 `making.js` and `making.css` contain the explorer. It reuses the actual frames
 and descriptions from the sitting. Each row represents one generated sheet.
