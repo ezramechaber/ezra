@@ -1,97 +1,133 @@
-/* Shared by the profile, viewfinder and finished print. */
+/* Keep the same disclosure in the profile, viewfinder and finished page. */
 .modes {
-  --base: #f1f1f1;
-  --selected: white;
-  --label: #505050;
-  --ink: #161616;
-  --iris: #d6381b;
-  display: inline-flex;
-  align-items: center;
-  flex: none;
-  padding: 3px;
-  gap: 1px;
-  border-radius: 24px;
-  background: var(--base);
-  font: 500 14px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
-  letter-spacing: -.02em;
-  white-space: nowrap;
-}
-
-.modes > * {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
   position: relative;
-  gap: 7px;
-  border-radius: inherit;
-  padding-inline: 12px;
-  height: 33px;
-  text-decoration: none;
-  color: var(--label);
+  z-index: 4;
+  flex: none;
   pointer-events: auto;
+  font: 500 14px/1.25 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  letter-spacing: -.02em;
 }
 
-.modes > *::after {
+.modes summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 8px;
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.modes summary::-webkit-details-marker {
+  display: none;
+}
+
+.modes summary::after {
   content: "";
+  width: 6px;
+  height: 6px;
+  margin: -3px 3px 0 1px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+
+.modes[open] summary::after {
+  transform: translateY(3px) rotate(225deg);
+}
+
+.versions-icon {
+  display: flex;
+  padding-inline: 2px 4px;
+}
+
+.versions-icon::before,
+.versions-icon::after {
+  content: "";
+  width: 23px;
+  height: 23px;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px #0001, 0 2px 4px #0002;
+  border-radius: 2px;
+  background: white url(assets/ezra-halftone.png) center / cover;
+  transform: rotate(-10deg);
+}
+
+.versions-icon::after {
+  margin-left: -14px;
+  transform: rotate(10deg);
+  background-image: url(assets/camera.jpg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .versions-icon::before,
+  .versions-icon::after {
+    transition: transform .2s ease-out;
+  }
+
+  .modes:is(:hover,[open],:focus-within) .versions-icon::before {
+    transform: translateX(-3px) rotate(-16deg);
+  }
+  .modes:is(:hover,[open],:focus-within) .versions-icon::after {
+    transform: translateX(2px) rotate(14deg);
+  }
+}
+
+.modes nav {
   position: absolute;
-  inset: -6px 0;
+  top: calc(100% + 6px);
+  left: 0;
+  display: grid;
+  width: min(286px, calc(100vw - 36px));
+  padding: 5px;
+  color: #171717;
+  background: #fff;
+  border: 1px solid #0002;
+  border-radius: 14px;
+  box-shadow: 0 8px 32px #0002, 0 2px 6px #0001;
 }
 
-.modes [aria-current] {
-  background: var(--selected);
-  color: var(--ink);
-  box-shadow: 0 1px 3px #0002, 0 0 0 1px #00000005;
+.modes nav > * {
+  display: grid;
+  grid-template-columns: 48px 1fr 16px;
+  align-items: center;
+  padding: 10px;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 9px;
+}
+.modes nav a:is(:hover,:focus-visible) {
+  background: #f2f2f2;
+  color: #111;
 }
 
-.modes > *::before {
+.modes nav img {
+  width: 48px;
+  height: 48px;
+  border-radius: 5px;
+}
+
+.modes small {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  font-weight: 400;
+  color: #656565;
+}
+
+.modes [aria-current]::after {
   content: "";
-  width: 17px;
-  height: 17px;
-  background: currentColor;
-  mask: url(assets/profile.svg) center / contain no-repeat;
-}
-
-.modes .photo-mode::before {
-  mask-image: url(assets/aperture.svg);
-  background: var(--iris);
+  width: 5px;
+  height: 10px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: translateY(-2px) rotate(45deg);
 }
 
 .modes :focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 2px;
-}
-
-@media (hover: hover) {
-  .modes a:hover {
-    color: var(--ink);
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .modes .photo-mode::before {
-    transition: transform .3s cubic-bezier(.22,.8,.25,1);
-  }
-
-  .modes a.photo-mode:is(:hover, :focus-visible)::before {
-    transform: rotate(60deg);
-  }
-}
-
-@media (max-width: 420px) {
-  .modes {
-    font-size: 13px;
-  }
-
-  .modes > * {
-    gap: 5px;
-    padding-inline: 9px;
-  }
-}
-
-@media (forced-colors: active) {
-  .modes [aria-current] {
-    outline: 1px solid;
-  }
 }
 
 @media print {

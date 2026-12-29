@@ -78,7 +78,12 @@ a:focus-visible {
   margin-left: auto;
 }
 
-@media (max-width: 610px) {
+.intro .modes nav {
+  left: auto;
+  right: 0;
+}
+
+@media (max-width: 520px) {
   .intro {
     display: grid;
     grid-template-columns: auto 1fr;
@@ -87,11 +92,12 @@ a:focus-visible {
   .intro .modes {
     grid-column: 1 / -1;
     grid-row: 1;
-    margin: 0 auto 24px;
+    margin: 0 0 12px auto;
+    justify-self: end;
   }
 
-  main {
-    padding-top: 26px;
+  .intro .modes nav {
+    width: min(286px, calc(100vw - 44px));
   }
 }
 
@@ -147,7 +153,7 @@ address a {
 @media (max-width: 520px) {
   main {
     width: min(330px, calc(100% - 44px));
-    padding: 26px 0 48px;
+    padding: 14px 0 48px;
   }
 
   .history li,

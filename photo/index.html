@@ -8,19 +8,19 @@
   <link rel="canonical" href="https://ezramechaber.com/photo/">
   <meta name="theme-color" content="#181816">
   <meta property="og:title" content="Take my photo — Ezra Mechaber">
-  <meta property="og:description" content="Mind taking three photos of me? An interactive portrait of Ezra Mechaber.">
+  <meta property="og:description" content="Three quick photos, please. An interactive portrait of Ezra Mechaber.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ezramechaber.com/photo/">
   <meta property="og:image" content="https://ezramechaber.com/photo/preview.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Ezra smiles in a viewfinder beside the words “Mind taking three photos of me?”">
+  <meta property="og:image:alt" content="Ezra smiles in a viewfinder beside the words “Three quick photos, please.”">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Take my photo — Ezra Mechaber">
-  <meta name="twitter:description" content="Mind taking three photos of me? An interactive portrait of Ezra Mechaber.">
+  <meta name="twitter:description" content="Three quick photos, please. An interactive portrait of Ezra Mechaber.">
   <meta name="twitter:image" content="https://ezramechaber.com/photo/preview.jpg">
-  <meta name="twitter:image:alt" content="Ezra smiles in a viewfinder beside the words “Mind taking three photos of me?”">
+  <meta name="twitter:image:alt" content="Ezra smiles in a viewfinder beside the words “Three quick photos, please.”">
   <link rel="icon" href="iris.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/anybody-italic.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,6 +29,7 @@
   <link rel="preload" href="media/sitting.webp" as="image" type="image/webp">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="../modes.css">
+  <script src="../modes.js" defer></script>
   <script type="module" src="session.js"></script>
 </head>
 <body>
@@ -46,25 +47,36 @@
   </svg>
 
   <main>
-    <section id="camera" aria-label="Portrait sitting">
-      <canvas id="backdrop" aria-hidden="true"></canvas>
+    <section id="camera" aria-label="Photograph Ezra Mechaber">
+      <a class="skip-profile" href="../">Skip the camera and read Ezra’s profile</a>
+      <canvas id="backdrop" role="img" aria-label="A black-and-white portrait of Ezra Mechaber in a dark jacket and white shirt."></canvas>
       <div class="grain"></div>
       <div class="shade"></div>
-      <button type="button" id="view" aria-label="Take a photograph of Ezra" aria-describedby="directions" disabled>
+      <div id="view" aria-hidden="true" inert>
         <span class="target" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-      </button>
+      </div>
       <header class="camera-top">
-        <nav class="modes" aria-label="Site experience">
-          <a href="../">Profile</a>
-          <span class="photo-mode" aria-current="page">Take my photo</span>
-        </nav>
+        <details class="modes">
+          <summary><span class="versions-icon" aria-hidden="true"></span>Versions</summary>
+          <nav aria-label="Site versions">
+            <a href="../">
+              <img src="../assets/ezra-halftone.png" width="48" height="48" alt="">
+              <span>Profile<small>Bio, work and contact</small></span>
+            </a>
+            <span aria-current="page">
+              <img src="../assets/camera.jpg" width="48" height="48" alt="">
+              <span>Take my photo<small>You’re the photographer.</small></span>
+            </span>
+          </nav>
+        </details>
         <div>
-          <button id="sound" class="circle" title="Mute shutter" aria-label="Mute shutter"><svg><use href="#audible"/></svg></button>
-          <button class="identity open-about" aria-haspopup="dialog" aria-label="About Ezra and this camera" title="About Ezra and this camera"><span>Ezra Mechaber</span><svg><use href="#info"/></svg></button>
+          <button id="sound" class="circle" title="Mute shutter" aria-label="Mute shutter"><svg aria-hidden="true"><use href="#audible"/></svg></button>
+          <button class="identity open-about" aria-haspopup="dialog" aria-label="Ezra Mechaber, profile and camera instructions" title="About Ezra and this camera"><span>Ezra Mechaber</span><svg aria-hidden="true"><use href="#info"/></svg></button>
         </div>
       </header>
-      <h1 id="request">Mind taking <em>three</em><br> photos of me?</h1>
-      <div id="roll" aria-label="Your photos">
+      <h1 id="request">Three <em>quick</em><br> photos, please.</h1>
+      <p id="directions" class="sr">Choose three portraits of Ezra to make this page. The poses change automatically. Choose a pose by name to pause on it, or take a photo at any time. Your camera is never used.</p>
+      <div id="roll" role="group" aria-label="Your photos">
         <button class="slot" aria-label="First photo" disabled><span>01</span></button>
         <button class="slot" aria-label="Second photo" disabled><span>02</span></button>
         <button class="slot" aria-label="Third photo" disabled><span>03</span></button>
@@ -74,20 +86,26 @@
           <span class="keyboard-hint"><kbd>Space</kbd> Shutter</span>
           <span class="touch-hint">Tap the shutter</span>
         </div>
+        <label id="pose-choice">
+          Poses
+          <select id="poses" aria-label="Poses — choose a portrait" disabled>
+            <option value="">Automatic</option>
+          </select>
+        </label>
         <div id="mechanism">
-          <div id="lenses" aria-label="Zoom">
-            <button data-mag="1" aria-label="Normal lens" aria-pressed="true">1×</button>
+          <div id="lenses" role="group" aria-label="Zoom">
+            <button data-mag="1" aria-label="1× zoom" aria-pressed="true">1×</button>
             <button data-mag="1.3" aria-label="1.3 times zoom" aria-pressed="false">1.3</button>
             <button data-mag="1.7" aria-label="1.7 times zoom" aria-pressed="false">1.7</button>
           </div>
-          <button id="shutter" aria-label="Take photo 1 of 3" aria-keyshortcuts="Space" disabled><span></span></button>
+          <button id="shutter" aria-label="Take photo 1 of 3" aria-keyshortcuts="Space" aria-describedby="current-pose" disabled><span></span></button>
         </div>
         <div id="sitting-tools">
-          <button id="motion" class="circle" aria-label="Pause poses" title="Pause poses"><svg><use href="#pause"/></svg></button>
-          <span id="stepper" hidden><button id="previous" title="Previous pose" aria-label="Previous pose"><svg viewBox="0 0 24 24"><path d="M5 5v14M18 5v14L8 12Z"/></svg></button><button id="next" title="Next pose" aria-label="Next pose"><svg viewBox="0 0 24 24"><path d="M19 5v14M6 5v14l10-7Z"/></svg></button></span>
+          <button id="motion" class="circle" aria-label="Pause poses" title="Pause poses"><svg aria-hidden="true"><use href="#pause"/></svg></button>
+          <span id="stepper" hidden><button id="previous" title="Previous pose" aria-label="Previous pose"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5v14M18 5v14L8 12Z"/></svg></button><button id="next" title="Next pose" aria-label="Next pose"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M19 5v14M6 5v14l10-7Z"/></svg></button></span>
         </div>
       </div>
-      <span id="directions" class="sr">Space or tap to take a picture. The left and right arrow keys step through poses. Drag to frame a close-up. Select an earlier picture to review it or take another.</span>
+      <span id="current-pose" hidden></span>
       <div id="flash"></div>
       <p id="problem" hidden>The photos didn’t load. <a href="./">Try again</a> or <a href="../">visit my profile</a>.</p>
       <noscript><p id="fallback">The camera needs JavaScript. <a href="../">Read about Ezra</a>.</p></noscript>
@@ -95,10 +113,19 @@
 
     <article id="site" aria-label="Ezra Mechaber" hidden>
       <header class="mast">
-        <nav class="modes" aria-label="Site experience">
-          <a href="../">Profile</a>
-          <button class="photo-mode" type="button" aria-current="page" title="Reshoot">Take my photo</button>
-        </nav>
+        <details class="modes">
+          <summary><span class="versions-icon" aria-hidden="true"></span>Versions</summary>
+          <nav aria-label="Site versions">
+            <a href="../">
+              <img src="../assets/ezra-halftone.png" width="48" height="48" alt="">
+              <span>Profile<small>Bio, work and contact</small></span>
+            </a>
+            <span aria-current="page">
+              <img src="../assets/camera.jpg" width="48" height="48" alt="">
+              <span>Take my photo<small>You’re the photographer.</small></span>
+            </span>
+          </nav>
+        </details>
         <nav class="links" aria-label="Profile">
           <button class="open-about" aria-haspopup="dialog">Work</button>
           <a href="../#contact-heading">Contact</a>
@@ -112,36 +139,36 @@
         <div class="strip"></div>
       </div>
       <footer class="end">
-        <button id="restart"><svg><use href="#camera-icon"/></svg>Reshoot</button>
-        <div><button id="compose" aria-label="Change layout" title="Change layout"><svg><use href="#change"/></svg><span>Change layout</span></button>
-        <button id="print" aria-haspopup="dialog"><svg><use href="#print-icon"/></svg>Save print</button></div>
+        <button id="restart"><svg aria-hidden="true"><use href="#camera-icon"/></svg>Reshoot</button>
+        <div><button id="compose" aria-label="Change layout" title="Change layout"><svg aria-hidden="true"><use href="#change"/></svg><span>Change layout</span></button>
+        <button id="print" aria-haspopup="dialog"><svg aria-hidden="true"><use href="#print-icon"/></svg>Save print</button></div>
       </footer>
     </article>
   </main>
   <div id="flights" aria-hidden="true"></div>
-  <p id="announce" class="sr" role="status"></p>
+  <p id="announce" class="sr" role="status" aria-atomic="true"></p>
   <dialog id="review" aria-labelledby="review-title">
-    <header><h2 id="review-title">Your photo</h2><button class="exit circle" aria-label="Close"><svg><use href="#close"/></svg></button></header>
+    <header><h2 id="review-title">Your photo</h2><button class="exit circle" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></header>
     <div id="selected"></div>
     <div class="choice">
-      <button id="remove-shot"><svg><use href="#remove"/></svg>Discard</button>
+      <button id="remove-shot"><svg aria-hidden="true"><use href="#remove"/></svg>Discard</button>
       <button id="keep" class="solid">Keep photo</button>
     </div>
   </dialog>
   <dialog id="proof" aria-labelledby="proof-title">
-    <header><h2 id="proof-title">Your print</h2><button class="exit circle" aria-label="Close"><svg><use href="#close"/></svg></button></header>
-    <canvas width="2400" height="1480" id="proof-image" aria-label="A signed print of all three photographs"></canvas>
+    <header><h2 id="proof-title">Your print</h2><button class="exit circle" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></header>
+    <canvas role="img" width="2400" height="1480" id="proof-image" aria-label="A signed print of all three photographs"></canvas>
     <div class="field"><label for="signature">Photographs by</label><input type="text" id="signature" autocomplete="off" maxlength="32" placeholder="you"></div>
     <div class="choice"><button id="replay">Replay reveal</button><button class="solid" id="save">Save JPEG</button></div>
   </dialog>
   <dialog id="about" aria-labelledby="about-title">
-    <header><h2 id="about-title">Ezra Mechaber</h2><button class="exit circle" aria-label="Close"><svg><use href="#close"/></svg></button></header>
+    <header><h2 id="about-title">Ezra Mechaber</h2><button class="exit circle" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></header>
     <div id="profile">
       <p><a href="../">View my profile and work history</a></p>
     </div>
     <h3>About this sitting</h3>
     <p>These 36 poses are AI-generated stills based on one real photograph of me. The camera runs in your browser. It never accesses your camera or uploads a photo.</p>
-    <p>Press Space to take a shot. Use the left and right keys to choose a pose. Swipe the portrait to choose a pose. Zoom in, then drag to reframe. Tap a thumbnail to review it.</p>
+    <p>Press Space to take a shot. Choose a pose by name under Poses, swipe the portrait at 1× or use the arrow keys. Zoom in, then drag to reframe. Tap a thumbnail to review it.</p>
     <button class="solid exit">Back</button>
   </dialog>
 </body>

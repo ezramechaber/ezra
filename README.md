@@ -17,12 +17,14 @@ load the modules, read the images and fetch the shared profile.
 - `photo/index.html` contains the prompts, short first-person bio and dialogs.
   The two pages have distinct titles, canonical URLs and social previews.
 - `modes.css` styles the experience picker in the profile header, camera and
-  finished page. Each directory has its own `style.css`.
+  finished page. Each directory has its own `style.css`. The picker is a native
+  disclosure. `modes.js` adds Escape and outside-click dismissal.
 
 ## Take my photo
 
-Tap the portrait, click the shutter or press Space three times. Use arrow keys
-to step through poses. Pinch or choose a lens to zoom, then drag to frame a
+Use Versions to switch views. In the camera, choose a pose by name with Poses
+or use the arrow keys to pause and step through them. Tap the portrait, click
+the shutter or press Space three times. Pinch or choose a lens to zoom, then drag to frame a
 shot. Tap a thumbnail to discard it. On the finished page, select a photo to
 change the composition or save a signed print.
 

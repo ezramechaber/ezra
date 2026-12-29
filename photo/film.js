@@ -21,14 +21,18 @@ function source(n) {
   return [sheets[Math.floor(n/9)],grid*(n%3)+3,grid*Math.floor((n%9)/3)+3]
 }
 export const label=[
-  'smiling at the camera','looking straight ahead','with a slight smile','posing seriously',
-  'mid-blink','looking down','adjusting his jacket','straightening his collar','looking up over his collar',
-  'glancing to the side','with a raised eyebrow','looking to his right','holding back a laugh',
-  'smirking','breaking into a grin','laughing with his head tipped back','laughing','smiling',
-  'with a straight face','looking surprised','examining a camera','holding up a camera',
-  'taking your photo','setting off a flash','winking','looking down and smiling','grinning with a camera',
-  'looking down','noticing a rubber duck','holding a rubber duck','face to face with a duck',
-  'leaning in toward a duck','kissing a rubber duck','showing off his duck','putting the duck down','looking very serious'
+  'smiling at the camera', 'with a soft smile', 'with a slight closed-mouth smile',
+  'looking straight ahead, serious', 'mid-blink', 'looking down at his shirt',
+  'adjusting his jacket', 'straightening his collar', 'looking up over his collar',
+  'facing forward with a neutral expression', 'glancing to his right', 'raising one eyebrow',
+  'puffing out his cheeks', 'suppressing a grin', 'laughing to his right',
+  'laughing with his head tipped back', 'laughing', 'smiling broadly',
+  'with a straight face', 'looking down in surprise', 'examining a camera',
+  'holding a camera at his chest', 'aiming a camera at you', 'taking your photo with a flash',
+  'winking over his camera', 'smiling down at the camera', 'grinning after putting the camera away',
+  'looking down to his left', 'noticing a rubber duck', 'holding up a rubber duck',
+  'staring at the duck', 'leaning toward the duck', 'kissing the rubber duck',
+  'glancing at you over the duck', 'lowering the duck', 'staring straight at you, deadpan'
 ]
 // Measure framing in the coordinate system of the original negative.
 // x and y are the center of the chosen crop. z is the magnification.
@@ -46,6 +50,7 @@ export function photo(s,interactive=false) {
   const el=document.createElement(interactive?'button':'div')
   const img=canvas(640)
   el.className='picture'
+  if(interactive)img.setAttribute('aria-hidden','true')
   img.setAttribute('role','img')
   img.setAttribute('aria-label','Ezra Mechaber '+label[s.n])
   drawPhoto(img.getContext('2d'),s,0,0,img.width)

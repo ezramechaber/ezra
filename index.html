@@ -26,6 +26,7 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="modes.css">
+    <script src="modes.js" defer></script>
   </head>
 
   <body>
@@ -43,10 +44,19 @@
           <h1>Ezra Mechaber</h1>
           <p>Product manager in Brooklyn, NY</p>
         </div>
-        <nav class="modes" aria-label="Site experience">
-          <span aria-current="page">Profile</span>
-          <a class="photo-mode" href="photo/">Take my photo</a>
-        </nav>
+        <details class="modes">
+          <summary><span class="versions-icon" aria-hidden="true"></span>Versions</summary>
+          <nav aria-label="Site versions">
+            <span aria-current="page">
+              <img src="assets/ezra-halftone.png" width="48" height="48" alt="">
+              <span>Profile<small>Bio, work and contact</small></span>
+            </span>
+            <a href="photo/">
+              <img src="assets/camera.jpg" width="48" height="48" alt="">
+              <span>Take my photo<small>You’re the photographer.</small></span>
+            </a>
+          </nav>
+        </details>
       </header>
 
       <section aria-labelledby="about-heading">

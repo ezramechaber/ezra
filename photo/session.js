@@ -1,6 +1,6 @@
 import { $, clamp, preload, ready, measure, frame, photo, drawScene, label, reels } from './film.js'
 import './profile.js'
-import { reveal, animate, compose, printEdition, reduced, savePrint, sleep } from './edition.js'
+import { layoutDescription, reveal, animate, compose, printEdition, reduced, savePrint, sleep } from './edition.js'
 
 const slots=Array.from(document.querySelectorAll('.slot'))
 const lenses=Array.from(document.querySelectorAll('[data-mag]'))
@@ -12,8 +12,15 @@ let shots=[], subject=frame(), timer=0, step=0, reel=0
 let pause=reduced.matches, muted=false, loaded=false, mode='loading'
 let design,edition,selected,zooming=0,refreshing=0
 const modalUp=()=>document.querySelector('dialog[open]')
-const buttons=[view,shutter]
-const lock=locked=>buttons.forEach(btn=>btn.disabled=locked)
+const poses=$('poses')
+for(const [index,description] of label.entries()){
+  poses.add(new Option((index+1)+'. '+description,index))
+}
+function lock(locked){
+  view.inert=locked
+  poses.disabled=locked
+  shutter.disabled=locked
+}
 
 function icon(button,id,title){
   button.querySelector('use').setAttribute('href','#'+id)
@@ -29,7 +36,7 @@ function project(n){
 }
 function keepTime(){
   clearTimeout(timer)
-  if(!loaded || mode!=='sitting' || pause || modalUp() || document.hidden || points.size)return
+  if(!loaded || mode!=='sitting' || pause || modalUp() || document.hidden || points.size || camera.querySelector('.modes[open]'))return
   const beats=reels[reel]
   timer=setTimeout(()=>{
     step=(step+1)%beats.length
@@ -37,22 +44,37 @@ function keepTime(){
     keepTime()
   },beats[step][1])
 }
+camera.querySelector('.modes').addEventListener('toggle',keepTime)
+function describePose(){
+  poses.value=pause?String(subject.n):''
+  const pose=pause?'Ezra '+label[subject.n]+'.':'Poses change automatically.'
+  $('current-pose').textContent=pose
+  $('backdrop').setAttribute('aria-label','Black-and-white portrait of Ezra Mechaber in a dark jacket and white shirt. '+pose)
+}
 function setPaused(value){
   pause=value
   icon($('motion'),value?'play':'pause',value?'Play poses':'Pause poses')
   $('stepper').hidden=!value
+  describePose()
   keepTime()
 }
 function seek(dir){
   if(!loaded||mode!=='sitting')return
-  setPaused(true)
-  const n=(subject.n+dir+36)%36
+  const n=(subject.n+dir+label.length)%label.length
   if(!reels[reel].some(b=>b[0]===n))reel=reels.findIndex(arr=>arr.some(b=>b[0]===n))
   step=reels[reel].findIndex(b=>b[0]===n)
   project(n)
+  setPaused(true)
   say('Ezra '+label[n]+'.')
 }
-$('motion').onclick=()=>setPaused(!pause)
+poses.onchange=()=>{
+  if(poses.value==='')setPaused(false)
+  else seek(Number(poses.value)-subject.n)
+}
+$('motion').onclick=()=>{
+  setPaused(!pause)
+  say($('current-pose').textContent)
+}
 $('previous').onclick=()=>seek(-1)
 $('next').onclick=()=>seek(1)
 $('sound').onclick=()=>{
@@ -135,8 +157,8 @@ view.onpointermove=e=>{
       if(next!==subject.n && next>=0 && ready(next)){
         reel=reels.findIndex(arr=>arr.some(beat=>beat[0]===next))
         step=reels[reel].findIndex(beat=>beat[0]===next)
-        setPaused(true)
         project(next)
+        setPaused(true)
       }
     }else subject=frame(s.n,s.z,s.x-dx/b.width/s.z,s.y-dy/b.width/s.z)
   }
@@ -162,6 +184,7 @@ function refreshRoll(){
     slot.querySelector('.picture')?.remove()
     const used=!!shots[i]
     slot.disabled=!used
+    slot.setAttribute('aria-hidden',String(!used))
     slot.classList.toggle('filled',used)
     slot.setAttribute('aria-label',used?'Review photo '+(i+1)+', Ezra '+label[shots[i].n]:'Empty slot '+(i+1))
     if(used)slot.append(photo(shots[i]))
@@ -178,7 +201,7 @@ function startBeat(idx){
   const n=beats[step][0]
   subject=idx===0?frame(n):frame(n,subject.z,subject.x,subject.y)
   mode='sitting'
-  lock(false);lensState();scene();keepTime()
+  lock(false);describePose();lensState();scene();keepTime()
 }
 function toRoll(s,i){
   const start=view.getBoundingClientRect()
@@ -192,7 +215,12 @@ function toRoll(s,i){
   ],{duration:545,easing:'cubic-bezier(.56,.02,.12,.99)'}).then(()=>floating.remove())
 }
 async function take(){
+  if(camera.querySelector('.modes[open]')){
+    camera.querySelector('.modes').open=false
+    return
+  }
   if(mode!=='sitting'||shots.length===3||modalUp()||!loaded||points.size>1)return
+  const returnFocus=document.activeElement===shutter
   mode='exposing'
   cancelAnimationFrame(zooming);keepTime()
   const s={...subject}
@@ -221,6 +249,7 @@ async function take(){
     camera.inert=false
     shutter.classList.remove('fired')
     startBeat(idx)
+    if(returnFocus)shutter.focus({preventScroll:true})
     return
   }
   await flash
@@ -296,7 +325,7 @@ function decode(hash){
 // Keep the roll when the picker takes a visitor to Profile. An explicit
 // print URL always wins. The photographer’s name stays on this page.
 const rollKey='photo:roll'
-for(const profile of document.querySelectorAll('.modes a')){
+for(const profile of document.querySelectorAll('.modes a, .skip-profile')){
   profile.addEventListener('click',event=>{
     if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return
     try{
@@ -315,16 +344,20 @@ function returnRoll(){
 async function showSite(instant,push=false){
   mode='revealing'
   clearTimeout(timer)
-  edition=reveal(shots,design,()=>history.replaceState(null,'',link()))
+  edition=reveal(shots,design,()=>{
+    history.replaceState(null,'',link())
+    say(layoutDescription(design))
+  })
   await edition.start(!instant,instant)
   mode='page'
   if(push)history.pushState(null,'',link())
-  say('Your three photographs are now Ezra’s website. Choose a photo to change the layout.')
+  say('Your three photographs are now Ezra’s website. '+layoutDescription(design))
 }
 function reset(roll=[]){
   document.querySelector('meta[name=theme-color]').content='#181816'
   $('site').hidden=true
   camera.hidden=false;camera.inert=false
+  document.querySelectorAll('.modes').forEach(menu=>menu.open=false)
   shots=roll
   refreshRoll()
   measure();startBeat(shots.length)
@@ -336,7 +369,6 @@ function reshoot(){
   shutter.focus({preventScroll:true})
 }
 $('restart').onclick=reshoot
-document.querySelector('.mast .photo-mode').onclick=reshoot
 $('replay').onclick=async()=>{
   $('proof').close()
   mode='revealing'
@@ -370,7 +402,7 @@ addEventListener('popstate',()=>{
   }else enter()
 })
 document.addEventListener('keydown',e=>{
-  if(e.altKey||e.metaKey||e.ctrlKey||modalUp()||mode!=='sitting')return
+  if(e.altKey||e.metaKey||e.ctrlKey||modalUp()||mode!=='sitting'||e.target.closest('select,summary,a')||camera.querySelector('.modes[open]'))return
   if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
     e.preventDefault()
     seek(e.key==='ArrowLeft'?-1:1)

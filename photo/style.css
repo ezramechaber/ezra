@@ -42,8 +42,7 @@ body:has(#camera:not([hidden])):not(.busy){background:#171715}
  linear-gradient(90deg,#0d0d0d93, #0d0d0d65 21%,transparent 39%, transparent 66%,#0d0d0d41 79%,#0d0d0d90),
  radial-gradient(ellipse 61% 93% at 51% 40%,transparent 26%,#0001 49%,#0006 102%)}
 #view{position:absolute;display:block;left:50%;top:50%;width:var(--size);height:var(--size);transform:translate(-50%,-50%);cursor:crosshair;touch-action:none}
-#view[disabled]{cursor:wait}
-#view:focus-visible{outline-offset:-4px}
+#view[inert]{cursor:wait}
 #view[data-crop="true"]{cursor:grab}
 #view[data-crop="true"]:active{cursor:grabbing}
 .target{pointer-events:none;position:absolute;inset:13% 12% 22%;--mark:clamp(19px,3svh,36px)}
@@ -55,11 +54,9 @@ body:has(#camera:not([hidden])):not(.busy){background:#171715}
 .camera-top,.camera-top>div,.camera-base,#sitting-tools,.end,.end>div,.mast,.mast .links,.choice,dialog header,dialog nav{display:flex;align-items:center}
 .camera-top,.camera-base{position:absolute;left:var(--pad);right:var(--pad);justify-content:space-between;pointer-events:none}
 .camera-top button,.camera-top .modes,.camera-base button{pointer-events:auto}
-.camera-top{top:calc(max(12px,3.4svh) + env(safe-area-inset-top));right:calc(var(--pad) - 11px)}
+.camera-top{z-index:2;top:calc(max(12px,3.4svh) + env(safe-area-inset-top));right:calc(var(--pad) - 11px)}
 .camera-top>div{gap:8px}
 .identity{gap:9px;min-height:44px;min-width:44px;padding:0 11px;font-weight:500;font-size:1rem;letter-spacing:-.025em}
-.camera-top .modes{--base:#141414a8;--selected:#fff;--label:white;--ink:#171717}
-.camera-top .modes a:hover{color:var(--gold)}
 @media(max-width:540px){
   .identity span{display:none}
 }
@@ -73,6 +70,13 @@ body:has(#camera:not([hidden])):not(.busy){background:#171715}
 .slot.filled .picture{position:absolute;inset:0;border-radius:3px}
 .camera-base{bottom:calc(var(--base) + env(safe-area-inset-bottom));height:clamp(68px,10svh,96px);right:calc(var(--pad) - 10px)}
 #hints{font-size:.9375rem;letter-spacing:-.016em}
+.skip-profile{position:absolute;z-index:6;left:12px;top:12px;transform:translateY(-200%);padding:12px;color:#fff;background:#111}
+.skip-profile:focus{transform:none}
+#pose-choice{pointer-events:auto;position:absolute;right:158px;display:flex;align-items:center;justify-content:center;gap:9px;height:44px;padding-inline:8px;font-size:.9375rem;letter-spacing:-.02em}
+#pose-choice:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+#pose-choice:focus-within{outline:2px solid var(--gold);outline-offset:1px}
+#poses{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:16px}
+.camera-base:has(#stepper[hidden]) #pose-choice{right:56px}
 .keyboard-hint{display:flex;align-items:center;gap:10px}
 .touch-hint{display:none}
 kbd{font:400 .8125rem/1.2 var(--mono);letter-spacing:.015em;padding:6px 10px;border:1px solid #fff9;box-shadow:0 1px 0 #fff5;border-radius:5px}
@@ -198,9 +202,6 @@ dialog li>div{font-weight:500}
   #hints{display:none}
   .camera-base{justify-content:flex-end}
   #sitting-tools{flex-direction:column;gap:0}
-  #stepper{position:absolute;left:-9px;bottom:0;display:flex;flex-direction:column}
-  #sitting-tools,#stepper{margin:0}
-  #stepper button{width:44px;height:44px}
   #site{padding-inline:clamp(18px,5.8vw,40px)}
   .mast{min-height:75px;gap:12px;font-size:clamp(.9rem,2.8vw,1rem)}
   .mast .links{gap:clamp(12px,3vw,28px)}
@@ -238,9 +239,6 @@ dialog li>div{font-weight:500}
   #request{font-size:min(5vw,3.6svh)}
   #request br{display:none}
 }
-@media(max-width:365px){
-  .mast .links a{display:none}
-}
 @media(max-width:480px){
   .mast .links a + a{display:none}
   .end>div{gap:4px}
@@ -268,16 +266,12 @@ dialog li>div{font-weight:500}
   #shutter{width:56px}
   #hints{display:none}
   .camera-base{justify-content:flex-end;height:56px}
-  #stepper{position:static;flex-direction:row}
   #roll .slot{width:clamp(41px,12.5svh,56px)}
   #layout #name,#layout[data-side=band] #name{white-space:nowrap}
   #sitting-tools{flex-direction:row-reverse;gap:5px}
   .target{inset:12% 10% 22%}
 }
 @media(max-height:560px) and (max-width:630px) and (orientation:landscape){
-  .camera-top .modes{font-size:13px}
-  .camera-top .modes > *{padding-inline:10px}
-  .camera-top .modes > *::before{display:none}
   .identity span{display:none}
 }
 @media(max-height:610px) and (max-width:360px){
@@ -306,5 +300,13 @@ dialog li>div{font-weight:500}
   #layout .bio{font-size:1rem;margin:11px 0}
   #layout[data-side=band]{row-gap:18px}
   #layout[data-side=band] #name{font-size:7.6vw}
+}
+@media(max-width:760px),(max-aspect-ratio:4/5),(pointer:coarse),(max-height:560px) {
+  #stepper{display:none}
+  #hints{display:none}
+  .camera-base #pose-choice,.camera-base:has(#stepper[hidden]) #pose-choice{right:auto;left:-8px}
+}
+@media(max-height:560px) and (orientation:landscape){
+  .camera-base #pose-choice,.camera-base:has(#stepper[hidden]) #pose-choice{left:auto;right:50px}
 }
 @media(prefers-reduced-motion:reduce){*,*:after,*:before{transition:none!important;animation:none!important}}

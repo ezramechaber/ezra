@@ -46,6 +46,9 @@ export function compose(shots){
 }
 const $layout=$('layout')
 const by=()=> $('signature').value.trim()||'you'
+export function layoutDescription(design){
+  return design.side==='band'?'Three equal portraits in a row.':'Photo '+(design.lead+1)+' is featured on the '+design.side+'.'
+}
 function setRows(shots,design,prints){
   $layout.dataset.side=design.side
   const band=design.side==='band'
@@ -149,6 +152,8 @@ export function reveal(shots,design,onChange){
 // Signed high-resolution keepsake. Coordinates mirror the chosen page layout.
 export function printEdition(shots,design){
   const sheet=$('proof-image')
+  const descriptions=shots.map((s,i)=>'Photo '+(i+1)+', Ezra '+label[s.n]+'.')
+  sheet.setAttribute('aria-label',['Ezra Mechaber.',layoutDescription(design),...descriptions,'Photographs by '+by()+'.'].join(' '))
   const ctx=sheet.getContext('2d',{alpha:false})
   const w=sheet.width,h=sheet.height
   const band=design.side==='band'
