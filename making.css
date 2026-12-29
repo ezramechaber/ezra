@@ -19,7 +19,7 @@
   min-height: 44px;
   gap: 7px;
 }
-#making [hidden], .open-making[hidden] { display: none !important; }
+#making [hidden] { display: none !important; }
 .modes nav .open-making {
   display: flex;
   align-items: center;
@@ -43,8 +43,6 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
-#content footer {margin-top: 46px}
-#content footer .open-making, #about .open-making {text-decoration: underline;text-underline-offset:3px}
 body:has(#making[open]) {overflow:hidden}
 #making {
   --accent:#c6371d;
@@ -146,7 +144,6 @@ body:has(#making[open]) {overflow:hidden}
 }
 #making #read-prompt {margin-top:18px;padding-bottom:0}
 #making .profile-study > * {padding-block:20px}
-#making .profile-study a {color:inherit}
 #making.reading .making-body {grid-template-areas:"viewer prompt";grid-template-rows:auto}
 #making.reading :is(.studies,.making-copy,h2) {display:none}
 #making #prompt {grid-area:prompt;display:flex;flex-direction:column;min-height:0;position:relative}
@@ -166,7 +163,7 @@ body:has(#making[open]) {overflow:hidden}
 }
 #making .making-status {position:absolute;overflow:hidden;clip-path:inset(50%);width:1px;height:1px}
 @media(hover:hover){
-  #making button:hover,#making a:hover,.modes .open-making:hover span {color:var(--accent,#c6371d)}
+  #making button:hover,.modes .open-making:hover span {color:var(--accent,#c6371d)}
   #making #frames button:hover {outline:2px solid #171717}
 }
 @media(max-width:940px) and (min-width:761px){

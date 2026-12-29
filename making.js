@@ -35,7 +35,6 @@ const profileStory = `
   </div>
   <div class="profile-study">
     <button id="magnify">Look closer ${nextIcon}</button>
-    <a href="${asset('photo/?how')}">How I made Take my photo ${nextIcon}</a>
   </div>`
 
 dialog.innerHTML = `
@@ -210,12 +209,9 @@ for(const menu of document.querySelectorAll('.modes nav')){
   const button=document.createElement('button')
   button.className='open-making'
   button.innerHTML='Made with AI <span>How it works '+nextIcon+'</span>'
-  menu.append(button)
-}
-for(const button of document.querySelectorAll('.open-making')){
-  button.hidden=false
   button.setAttribute('aria-haspopup','dialog')
   button.onclick=()=>openMaking(button)
+  menu.append(button)
 }
 find('#close-making').onclick=()=>dialog.close()
 dialog.onclose=()=>{

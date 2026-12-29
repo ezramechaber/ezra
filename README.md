@@ -42,12 +42,11 @@ change the composition or save a signed print.
   upright and italic, Latin) and the SIL Open Font License.
   The shutter sound is a generated effect.
 
-## Local Made with AI sketch
+## Made with AI
 
-This checkout adds a How it works entry to each Versions menu. To try the sketch,
-run `python3 -m http.server 8108 --bind 127.0.0.1` in this directory and open
-[the contact sheets](http://127.0.0.1:8108/photo/?how) or
-[the halftone](http://127.0.0.1:8108/?how).
+Open Versions and select How it works to read about the current version.
+Direct links open [the contact sheets](https://ezramechaber.com/photo/?how)
+or [the halftone](https://ezramechaber.com/?how).
 
 `making.js` and `making.css` contain the explorer. It reuses the actual frames
 and descriptions from the sitting. Each row represents one generated sheet.
