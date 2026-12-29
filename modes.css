@@ -1,0 +1,101 @@
+/* Shared by the profile, viewfinder and finished print. */
+.modes {
+  --base: #f1f1f1;
+  --selected: white;
+  --label: #505050;
+  --ink: #161616;
+  --iris: #d6381b;
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 3px;
+  gap: 1px;
+  border-radius: 24px;
+  background: var(--base);
+  font: 500 14px/1 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+
+.modes > * {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  gap: 7px;
+  border-radius: inherit;
+  padding-inline: 12px;
+  height: 33px;
+  text-decoration: none;
+  color: var(--label);
+  pointer-events: auto;
+}
+
+.modes > *::after {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+
+.modes [aria-current] {
+  background: var(--selected);
+  color: var(--ink);
+  box-shadow: 0 1px 3px #0002, 0 0 0 1px #00000005;
+}
+
+.modes > *::before {
+  content: "";
+  width: 17px;
+  height: 17px;
+  background: currentColor;
+  mask: url(assets/profile.svg) center / contain no-repeat;
+}
+
+.modes .photo-mode::before {
+  mask-image: url(assets/aperture.svg);
+  background: var(--iris);
+}
+
+.modes :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .modes a:hover {
+    color: var(--ink);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .modes .photo-mode::before {
+    transition: transform .3s cubic-bezier(.22,.8,.25,1);
+  }
+
+  .modes a.photo-mode:is(:hover, :focus-visible)::before {
+    transform: rotate(60deg);
+  }
+}
+
+@media (max-width: 420px) {
+  .modes {
+    font-size: 13px;
+  }
+
+  .modes > * {
+    gap: 5px;
+    padding-inline: 9px;
+  }
+}
+
+@media (forced-colors: active) {
+  .modes [aria-current] {
+    outline: 1px solid;
+  }
+}
+
+@media print {
+  .modes {
+    display: none;
+  }
+}
