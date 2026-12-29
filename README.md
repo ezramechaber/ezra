@@ -22,8 +22,10 @@ load the modules, read the images and fetch the shared profile.
 
 ## Take my photo
 
-Use Versions to switch views. In the camera, choose a pose by name with Poses
-or use the arrow keys to pause and step through them. Tap the portrait, click
+Use Versions to switch views. The camera cycles through all 36 poses before
+and after each shot unless paused or reduced motion is on. Swipe at 1× or
+use the arrow keys to pause and step through poses. The Poses list is
+available to screen readers and appears when you Tab to it. Tap the portrait, click
 the shutter or press Space three times. Pinch or choose a lens to zoom, then drag to frame a
 shot. Tap a thumbnail to discard it. On the finished page, select a photo to
 change the composition or save a signed print.
@@ -37,5 +39,5 @@ change the composition or save a signed print.
   The site never needs camera access. A signature stays on the page and in the
   downloaded JPEG.
 - `photo/fonts/` contains Google Fonts copies of Anybody (semi-condensed 600,
-  upright and italic, Latin) and Instrument Serif, plus the SIL Open Font Licenses.
+  upright and italic, Latin) and the SIL Open Font License.
   The shutter sound is a generated effect.
