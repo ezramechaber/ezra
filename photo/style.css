@@ -84,15 +84,16 @@ kbd{font:400 .8125rem/1.2 var(--mono);letter-spacing:.015em;padding:6px 10px;bor
 #lenses button{position:relative;width:38px;height:38px;font:550 .875rem/1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-.018em;border-radius:100%;font-variant-numeric:tabular-nums}
 #lenses button[aria-pressed=true]{background:#eee3;color:var(--gold)}
 #lenses button:after{content:"";position:absolute;inset:-4px -1px}
-/* Keep the ring and disc square even when mobile WebKit sizes the grid by content. */
+/* Fit the circular artwork uniformly even in a non-square tap target. */
 #shutter{
-  position:relative;display:block;flex:none;align-self:center;justify-self:center;
+  -webkit-appearance:none;appearance:none;position:relative;display:block;
+  flex:none;align-self:center;justify-self:center;
   width:var(--shutter);height:var(--shutter);padding:0;
-  border:3px solid white;border-radius:50%;background:transparent;
-  box-shadow:0 1px 10px #0003;transition:opacity .2s
+  border:0;background:transparent;transition:opacity .2s
 }
-#shutter span{position:absolute;inset:5px;background:white;border-radius:50%;pointer-events:none;transition:transform .13s ease}
-#shutter:active span,#shutter.fired span{transform:scale(.87)}
+#shutter svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;filter:drop-shadow(0 1px 5px #0003)}
+#shutter .disc{transform-origin:40px 40px;transform-box:view-box;transition:transform .13s ease}
+#shutter:active .disc,#shutter.fired .disc{transform:scale(.87)}
 #shutter:disabled:not(.fired){opacity:.46}
 #sitting-tools{gap:6px;flex-direction:row-reverse;margin-left:auto}
 #stepper{display:flex;align-items:center;gap:0;border-radius:24px;background:#12121277}
