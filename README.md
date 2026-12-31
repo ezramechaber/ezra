@@ -22,8 +22,8 @@ load the modules, read the images and fetch the shared profile.
 
 ## Fridge poetry
 
-Open [Fridge poetry](http://localhost:8000/fridge/). Drag sideways or hold on
-touchscreens, or use the arrow keys with Shift for larger steps. The clack
+Open [Fridge poetry](http://localhost:8000/fridge/). Drag a magnet in any direction and release near a neighbor to snap.
+Swipe the bare fridge to scroll, or use arrow keys with Shift for larger steps. The clack
 is synthesized locally with Web Audio. The portrait reuses the photo sheets.
 The handwritten note uses a subset of Caveat Bold under the SIL OFL.
 

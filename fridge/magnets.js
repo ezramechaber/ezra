@@ -1,33 +1,26 @@
-// Cache the other edges for a single gesture. The pointer tracks a free
-// position, so the attraction never accumulates against the user's motion.
+// During a drag only the pointer controls position. Resolve the closest
+// unoccupied slot once, against the actual positions at release.
 function box(el){
  const r=el.getBoundingClientRect()
  return {x:r.x+r.width/2,y:r.y+r.height/2,w:r.width,h:r.height}
 }
-function attract(d){
- const {t,origin,neighbors}=d
- const x=origin.x+d.freeX,y=origin.y+d.freeY
- const radius=d.touch?17:13
- let best=null
+function snapTarget(t,touch){
+ const origin=box(t), bounds=board.getBoundingClientRect()
+ const neighbors=pieces.filter(p=>p!==t).map(box)
+ let best=null, radius=touch?16:12
  for(const n of neighbors){
   const dx=(origin.w+n.w)/2+4,dy=(origin.h+n.h)/2+5
-  if(Math.abs(n.x-x)>dx+24||Math.abs(n.y-y)>dy+24)continue
-  const points=[[n.x-dx,n.y],[n.x+dx,n.y],[n.x,n.y-dy],[n.x,n.y+dy]]
-  for(let i=0;i<4;i++){
-   const [cx,cy]=points[i]
-   const distance=Math.hypot(x-cx,y-cy)
-   const held=d.snap?.n===n&&d.snap.i===i
-   if(distance>radius+(held?6:0))continue
-   const score=distance-(held?4:0)
-   if(best&&score>=best.score)continue
-   if(cx-origin.w/2<5||cx+origin.w/2>d.bounds.width-5||cy-origin.h/2<d.bounds.top+6||cy+origin.h/2>d.bounds.bottom-6)continue
-   if(neighbors.some(o=>o!==n&&Math.abs(o.x-cx)<(origin.w+o.w)/2-3&&Math.abs(o.y-cy)<(origin.h+o.h)/2-3))continue
-   best={n,i,score,cx,cy}
+  for(const [x,y] of [[n.x-dx,n.y],[n.x+dx,n.y],[n.x,n.y-dy],[n.x,n.y+dy]]){
+   const distance=Math.hypot(origin.x-x,origin.y-y)
+   if(distance>radius)continue
+   if(x-origin.w/2<bounds.left+5||x+origin.w/2>bounds.right-5||
+      y-origin.h/2<bounds.top+6||y+origin.h/2>bounds.bottom-6)continue
+   if(neighbors.some(o=>o!==n&&Math.abs(o.x-x)<(origin.w+o.w)/2-3&&Math.abs(o.y-y)<(origin.h+o.h)/2-3))continue
+   best={x:x-origin.x,y:y-origin.y}
+   radius=distance
   }
  }
- d.snap=best
- const tx=best?best.cx:x,ty=best?best.cy:y
- move(t,tx-origin.x+d.initialX-t.x,ty-origin.y+d.initialY-t.y)
+ return best
 }
 // Two close impacts with a short plastic tick and a lower door resonance.
 let audioContext

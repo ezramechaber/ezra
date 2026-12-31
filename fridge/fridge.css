@@ -36,8 +36,8 @@ button:hover{background:white}
 button:active{transform:translateY(1px);box-shadow:inset 1px 2px 4px #0003}
 button svg{width:17px}
 .m.drag{filter:drop-shadow(4px 10px 5px #37291257);transition:none}
-.m{touch-action:auto}
-@media(pointer:fine){.m{touch-action:none}}
+.m.held{transition:none;will-change:transform}
+@media(prefers-reduced-motion:no-preference){.m.settle:not(.held){transition:transform 85ms ease-out}}
 @media(max-width:1100px){#bio{font-size:20px}.year{min-width:90px;font-size:13px}.job{max-width:78%}.note{width:132px;right:1%;font-size:24px;top:308px}.souvenir{width:137px;right:1%;top:540px}.smile{top:19vw;width:54px}.handle{width:27px}.photo{padding:8px 8px 0}.photo:after{font-size:22px}}
 @media(max-width:760px){
  article{width:87%;margin-top:30px;padding-bottom:185px}

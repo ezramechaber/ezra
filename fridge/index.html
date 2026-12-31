@@ -17,7 +17,7 @@ header{width:68%}
 .line,h1,h2,.job,section{display:flex;flex-wrap:wrap;gap:7px 5px;align-items:center;margin:0}
 h1{font:bold clamp(44px,5vw,73px)/1 'Times New Roman',serif;gap:10px;margin-bottom:26px;letter-spacing:-.045em}
 .line,.job,section{font:22px/1.08 'Times New Roman',serif}
-.m{display:inline-block;position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:auto;cursor:grab;transform:translate(var(--x,0px),var(--y,0px)) rotate(var(--r,0deg));transition:transform .36s cubic-bezier(.2,.73,.3,1.14);outline-offset:5px}
+.m{display:inline-block;position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;cursor:grab;transform:translate(var(--x,0px),var(--y,0px)) rotate(var(--r,0deg));transition:transform .36s cubic-bezier(.2,.73,.3,1.14);outline-offset:5px}
 .tile{background:linear-gradient(165deg,#fffef7,#f8f6ed);border-radius:1px;padding:.13em .32em .15em;box-shadow:inset 0 1px white,inset 0 -1px #cecac1,0 1px #514f47,0 2px #302f2a,1px 3px 3px #1d29277a,3px 5px 7px #24393633}
 h1 .tile{padding:.02em .16em .09em}
 h1 .tile:first-child{--r:-3deg;top:-4px}
@@ -52,7 +52,7 @@ button svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-line
 @media(max-width:760px){.handle{display:none}article{width:87%;margin-top:32px}header{width:100%}h1{flex-direction:column;align-items:start;font-size:clamp(36px,9.6vw,52px);gap:5px}.photo{width:32%;max-width:146px;top:0;padding:5px 5px 18px}.pin{width:26px;top:-10px}.line,.job,section{font-size:17px;gap:6px 4px}.links{margin-top:18px}.note{width:93px;top:auto;right:1%;font-size:19px;padding:12px 0 2px;margin-top:17px}.note svg{width:50px}.note .pin{width:17px}.smile{width:43px;top:auto;right:3%;bottom:73px}.job{max-width:none;margin-bottom:19px}.year{font-size:12px;margin-right:2px}h2{margin:39px 0 28px;font-size:14px}.seam{height:22px}}
 @media(prefers-reduced-motion:reduce){.m{transition:none}}
 @media(min-width:1100px){.controls{left:auto;right:3%;transform:none}} @media(max-width:760px){h1{min-height:min(155px,33vw)}.note{margin-top:7px}.job{row-gap:9px}}
-</style><link rel=stylesheet href=fridge.css>
+</style><link rel=stylesheet href="fridge.css?v=2">
 <main><div class=seam></div><div class=handle></div>
 <details class="modes">
           <summary><span class="versions-icon" aria-hidden="true"></span>Versions</summary>
@@ -105,7 +105,7 @@ button svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-line
 </article>
 <nav class="controls" aria-label="Magnet controls"><button id=shuffle><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>Shuffle</button><i></i><button id=reset><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 1 6"/></svg>Reset</button></nav>
 </main>
-<script src=magnets.js></script><script src=alphabet.js></script><script>
+<script src="magnets.js?v=2"></script><script src=alphabet.js></script><script>
 const $=s=>document.querySelector(s), board=$('main')
 let seed=11
 function tile(parent,str,cls='',href=''){
@@ -141,7 +141,7 @@ function move(t,x,y){
  t.y+=clamp(y,b.top-r.top+6,b.bottom-r.bottom-6)
  t.style.setProperty('--x',t.x+'px');t.style.setProperty('--y',t.y+'px')
 }
-function resetAll(){for(const t of pieces){t.x=t.y=0;t.style.setProperty('--x','0px');t.style.setProperty('--y','0px');t.style.zIndex='';t.style.setProperty('--r',t.home)}}
+function resetAll(){finish();for(const t of pieces){t.classList.remove("settle");t.x=t.y=0;t.style.setProperty('--x','0px');t.style.setProperty('--y','0px');t.style.zIndex='';t.style.setProperty('--r',t.home)}}
 for(const t of pieces){
  t.home=getComputedStyle(t).getPropertyValue('--r')||'0deg';t.tabIndex=0;t.draggable=false
  t.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();let n=e.shiftKey?40:8;t.style.zIndex=++z;move(t,({ArrowLeft:-n,ArrowRight:n})[e.key]||0,({ArrowUp:-n,ArrowDown:n})[e.key]||0)}}
@@ -157,50 +157,69 @@ function portrait(){
 }
 const photo=$('.photo')
 photo.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();portrait()}})
-function start(t,x,y,id,touch){
- if(drag)return
- primeAudio();block=null;drag={t,x,y,id,touch}
- if(touch)drag.timer=setTimeout(()=>{if(drag)lift()},220)
+function place(t,x,y){
+ t.x=x;t.y=y
+ t.style.setProperty('--x',x+'px')
+ t.style.setProperty('--y',y+'px')
 }
-function lift(){
- const {t}=drag;clearTimeout(drag.timer);block=t;t.classList.add('drag');t.style.zIndex=++z
- Object.assign(drag,{origin:box(t),neighbors:pieces.filter(p=>p!==t).map(box),
-   bounds:board.getBoundingClientRect(),freeX:0,freeY:0,initialX:t.x,initialY:t.y})
+function start(t,e){
+ if(drag||e.button!==0)return
+ block=null
+ t.setPointerCapture(e.pointerId)
+ // Catch a moving piece in place, even halfway through Shuffle or Reset.
+ const matrix=new DOMMatrixReadOnly(getComputedStyle(t).transform)
+ t.classList.add('held')
+ place(t,matrix.e,matrix.f)
+ t.style.setProperty('--r',Math.atan2(matrix.b,matrix.a)+'rad')
+ const r=t.getBoundingClientRect(),b=board.getBoundingClientRect()
+ drag={t,id:e.pointerId,touch:e.pointerType==='touch',x:e.pageX,y:e.pageY,
+  x0:t.x,y0:t.y,left:t.x+b.left-r.left+5,right:t.x+b.right-r.right-5,
+  top:t.y+b.top-r.top+6,bottom:t.y+b.bottom-r.bottom-6}
 }
-function shift(x,y,event){
- if(!drag)return
- const {t}=drag,dx=x-drag.x,dy=y-drag.y
+function track(e){
+ const d=drag
+ if(!d||d.id!==e.pointerId)return
+ const dx=e.pageX-d.x,dy=e.pageY-d.y
  if(!block){
- if(Math.hypot(dx,dy)<5)return
- if(drag.touch&&Math.abs(dy)>Math.abs(dx)*1.1){finish();return}
- lift()
+  if(Math.hypot(dx,dy)<(d.touch?4:2))return
+  block=d.t
+  d.t.classList.add('drag')
+  d.t.style.zIndex=++z
+  primeAudio()
  }
- if(event.cancelable)event.preventDefault()
- drag.freeX+=dx;drag.freeY+=dy;attract(drag);drag.x=x;drag.y=y
+ place(d.t,Math.max(d.left,Math.min(d.right,d.x0+dx)),Math.max(d.top,Math.min(d.bottom,d.y0+dy)))
 }
 function finish(drop=false){
  if(!drag)return
- clearTimeout(drag.timer);let {t}=drag
- t.classList.remove('drag')
- if(drop&&block)clack(!!drag.snap)
- if(block&&!matchMedia('(prefers-reduced-motion:reduce)').matches)t.animate([{scale:1.045},{scale:.97,offset:.6},{scale:1}],{duration:155})
+ const {t,touch}=drag
  drag=null
+ const snap=drop&&block?snapTarget(t,touch):null
+ t.classList.remove('held','drag')
+ if(snap){
+  t.classList.add('settle')
+  place(t,t.x+snap.x,t.y+snap.y)
+  clearTimeout(t.settled)
+  t.settled=setTimeout(()=>t.classList.remove('settle'),120)
+ }
+ if(drop&&block)clack(!!snap)
 }
 for(const t of pieces){
- t.onpointerdown=e=>{if(e.pointerType==='touch'||drag||e.button)return;start(t,e.pageX,e.pageY,e.pointerId,false);t.setPointerCapture(e.pointerId)}
+ t.onpointerdown=e=>start(t,e)
+ t.onpointermove=track
+ t.onpointerup=e=>{
+  if(drag?.id!==e.pointerId)return
+  track(e)
+  finish(true)
+ }
+ t.onpointercancel=t.onlostpointercapture=e=>{if(drag?.id===e.pointerId)finish()}
  t.onclick=e=>{if(block===t&&e.detail){e.preventDefault();return}if(t===photo)portrait()}
- t.onpointermove=e=>{if(drag?.id===e.pointerId&&!drag.touch)shift(e.pageX,e.pageY,e)}
- t.onpointerup=e=>{if(drag?.id===e.pointerId&&!drag.touch)finish(true)}
- t.onlostpointercapture=e=>{if(drag?.id===e.pointerId&&!drag.touch)finish()}
- t.addEventListener('touchstart',e=>{let p=e.touches[0];if(e.touches.length===1)start(t,p.pageX,p.pageY,p.identifier,true)},{passive:true})
- t.addEventListener('touchmove',e=>{if(drag?.touch){const p=e.touches[0];shift(p.pageX,p.pageY,e)}},{passive:false})
- t.ontouchend=()=>{if(drag?.touch)finish(true)}
- t.ontouchcancel=()=>{if(drag?.touch)finish()}
  t.oncontextmenu=e=>{if(drag?.touch)e.preventDefault()}
 }
+window.addEventListener('blur',()=>finish())
 resetAll()
 $('#reset').onclick=()=>{resetAll();pose=-1;portrait()}
 $('#shuffle').onclick=()=>{
+ finish()
  const ts=pieces.filter(t=>t.matches('#bio .tile,.job .tile,section .tile'))
  const lines=new Map()
  for(const t of ts){
