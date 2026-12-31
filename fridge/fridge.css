@@ -82,3 +82,13 @@ button svg{width:17px}
 .modes{position:absolute;top:25px;right:3%;z-index:1000000}
 .modes nav{right:0;left:auto}
 @media(max-width:760px){article{margin-top:73px}.modes{right:6%}}
+@font-face{font-family:Anybody;src:url(../photo/fonts/anybody.woff2);font-weight:600;font-display:swap}
+#making button,.modes .open-making{box-shadow:none;transform:none}
+#making h2{display:block;text-transform:none}
+#making .making-copy a{text-decoration:underline;text-underline-offset:3px}
+#sample-letter{display:grid;place-items:center;aspect-ratio:1;background:linear-gradient(135deg,#f9f9f7,#e8e8e5);font-size:clamp(128px,20vw,246px)}
+#sample-letter canvas{transform:rotate(-8deg)}
+#sample-letter[data-stage="3"] canvas{filter:drop-shadow(0 4px 3px #411b154a) drop-shadow(8px 14px 7px #322a2136)}
+#making .viewer button{border-radius:0;min-width:20%;border-bottom:2px solid transparent}
+#making .viewer button[aria-pressed=true]{color:#b22c17;border-color:currentColor}
+@media(max-width:760px){#sample-letter{aspect-ratio:1.45;font-size:min(36vw,19svh)}}

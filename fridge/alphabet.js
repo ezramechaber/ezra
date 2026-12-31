@@ -9,11 +9,23 @@ const alphabet={
  H:[51,'M9 8 V56 M42 8 V56 M10 31 H41'],
  B:[49,'M9 31 H25 C44 31 44 8 25 8 H9 V56 H26 C47 56 47 31 25 31']
 }
-function mold(letter,color){
+function mold(letter,color,stage=3){
  const [w,path]=alphabet[letter], canvas=document.createElement('canvas'),ctx=canvas.getContext('2d')
  canvas.width=(w+8)*4;canvas.height=73*4
  ctx.scale(4,4);ctx.translate(2,1);ctx.lineCap=ctx.lineJoin='round'
  const shape=new Path2D(path)
+ canvas.style.width=(w+8)/73+'em'
+ if(stage<3){
+  if(stage===2){
+   ctx.save();ctx.translate(2,5);ctx.lineWidth=14
+   ctx.strokeStyle='rgb('+color.map(c=>c*.5).join(',')+')'
+   ctx.stroke(shape);ctx.restore()
+  }
+  ctx.lineWidth=stage===0?1:14
+  ctx.strokeStyle=stage===0?'#26221e':'rgb('+color.join(',')+')'
+  ctx.stroke(shape)
+  return canvas
+ }
  for(let y=5;y>=0;y-=.25){
  ctx.save();ctx.translate(y*.38,y);ctx.lineWidth=14
  ctx.strokeStyle='rgb('+color.map(c=>c*(.46+.24*(5-y)/5)).join(',')+')';ctx.stroke(shape);ctx.restore()
@@ -32,7 +44,6 @@ function mold(letter,color){
  let grad=ctx.createLinearGradient(2,0,26,64)
  ;[[0,'#fff5'],[.23,'#fff0'],[.59,'#fff0'],[1,'#44100026']].forEach(([p,c])=>grad.addColorStop(p,c))
  ctx.fillStyle=grad;ctx.fillRect(-2,-1,w+8,73)
- canvas.style.width=(w+8)/73+'em'
  return canvas
 }
 const colors=[[248,46,35],[17,99,224],[255,182,0],[0,161,96],[255,99,15]]

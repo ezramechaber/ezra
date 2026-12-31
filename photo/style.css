@@ -26,7 +26,7 @@ body:has(#camera:not([hidden])):not(.busy){background:#171715}
 
 /* The ground glass. The same square is measured by the camera and by the reveal. */
 #camera{
-  --size:min(100dvh,76vw);--pad:clamp(24px,3.65vw,78px);--base:clamp(22px,4.5svh,64px);
+  --shutter:clamp(68px,10svh,96px);--size:min(100dvh,76vw);--pad:clamp(24px,3.65vw,78px);--base:clamp(22px,4.5svh,64px);
   position:fixed;inset:0;isolation:isolate;overflow:hidden;color:#fff;
   background:radial-gradient(ellipse at 50% 40%,#d6d6d6 0%,#acacac 100%);
   user-select:none;-webkit-user-select:none;touch-action:none
@@ -64,7 +64,7 @@ body:has(#camera:not([hidden])):not(.busy){background:#171715}
 .slot.filled{border-color:#fff;box-shadow:0 3px 11px #0002}
 .slot.filled span{visibility:hidden}
 .slot.filled .picture{position:absolute;inset:0;border-radius:3px}
-.camera-base{bottom:calc(var(--base) + env(safe-area-inset-bottom));height:clamp(68px,10svh,96px);right:calc(var(--pad) - 10px)}
+.camera-base{bottom:calc(var(--base) + env(safe-area-inset-bottom));height:var(--shutter);right:calc(var(--pad) - 10px)}
 #hints{font-size:.9375rem;letter-spacing:-.016em}
 .skip-profile{position:absolute;z-index:6;left:12px;top:12px;transform:translateY(-200%);padding:12px;color:#fff;background:#111}
 .skip-profile:focus{transform:none}
@@ -84,8 +84,14 @@ kbd{font:400 .8125rem/1.2 var(--mono);letter-spacing:.015em;padding:6px 10px;bor
 #lenses button{position:relative;width:38px;height:38px;font:550 .875rem/1 -apple-system,BlinkMacSystemFont,Arial,sans-serif;letter-spacing:-.018em;border-radius:100%;font-variant-numeric:tabular-nums}
 #lenses button[aria-pressed=true]{background:#eee3;color:var(--gold)}
 #lenses button:after{content:"";position:absolute;inset:-4px -1px}
-#shutter{background:transparent;border-radius:100%;width:clamp(68px,10svh,96px);aspect-ratio:1;padding:5px;border:2.7px solid white;box-shadow:0 1px 10px #0003;transition:opacity .2s}
-#shutter span{width:100%;height:100%;background:white;border-radius:100%;transition:transform .13s ease}
+/* Keep the ring and disc square even when mobile WebKit sizes the grid by content. */
+#shutter{
+  position:relative;display:block;flex:none;align-self:center;justify-self:center;
+  width:var(--shutter);height:var(--shutter);padding:0;
+  border:3px solid white;border-radius:50%;background:transparent;
+  box-shadow:0 1px 10px #0003;transition:opacity .2s
+}
+#shutter span{position:absolute;inset:5px;background:white;border-radius:50%;pointer-events:none;transition:transform .13s ease}
 #shutter:active span,#shutter.fired span{transform:scale(.87)}
 #shutter:disabled:not(.fired){opacity:.46}
 #sitting-tools{gap:6px;flex-direction:row-reverse;margin-left:auto}
@@ -193,7 +199,7 @@ dialog li>div{font-weight:500}
   #view{top:46%}
   .target{inset:5% 8% 10%;--mark:21px}
   .shade{background:linear-gradient(#121210c9,#12121068 15%,transparent 28%,transparent 57%,#13131191 78%,#10100ffd)}
-  #roll{right:auto;left:50%;top:auto;bottom:calc(var(--base) + clamp(68px,10svh,96px) + 12svh);transform:translateX(-50%);display:flex;gap:10px}
+  #roll{right:auto;left:50%;top:auto;bottom:calc(var(--base) + env(safe-area-inset-bottom) + var(--shutter) + 12svh);transform:translateX(-50%);display:flex;gap:10px}
   .slot{width:clamp(44px,min(13vw,6.8svh),65px);font-size:.8125rem}
   #lenses{padding:2px}
   #lenses button{width:42px;height:42px}
@@ -248,7 +254,7 @@ dialog li>div{font-weight:500}
   #request br{display:none}
   #camera{--size:min(100vw,64dvh);--base:14px}
   #view{top:45%}
-  #roll{bottom:calc(88px + 10svh)}
+  #roll{bottom:calc(88px + env(safe-area-inset-bottom) + 10svh)}
   #mechanism{gap:1svh}
   #lenses button{width:40px;height:40px}
 }
@@ -262,7 +268,7 @@ dialog li>div{font-weight:500}
   #roll{display:grid;gap:6px;bottom:auto;top:48%;left:auto;right:var(--pad);transform:translateY(-50%)}
   .slot{width:clamp(40px,13.5svh,60px)}
   #mechanism{display:flex;left:0;transform:none;gap:20px;flex-direction:row-reverse}
-  #shutter{width:56px}
+  #camera{--shutter:56px}
   #hints{display:none}
   .camera-base{justify-content:flex-end;height:56px}
   #roll .slot{width:clamp(41px,12.5svh,56px)}

@@ -1,5 +1,6 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="canonical" href="https://ezramechaber.com/fridge/">
 <link rel="stylesheet" href="../modes.css">
+<link rel="stylesheet" href="../making.css">
 <script defer src="../modes.js"></script>
 <title>Ezra Mechaber · Fridge Poetry</title>
 <style>
@@ -52,7 +53,7 @@ button svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-line
 @media(max-width:760px){.handle{display:none}article{width:87%;margin-top:32px}header{width:100%}h1{flex-direction:column;align-items:start;font-size:clamp(36px,9.6vw,52px);gap:5px}.photo{width:32%;max-width:146px;top:0;padding:5px 5px 18px}.pin{width:26px;top:-10px}.line,.job,section{font-size:17px;gap:6px 4px}.links{margin-top:18px}.note{width:93px;top:auto;right:1%;font-size:19px;padding:12px 0 2px;margin-top:17px}.note svg{width:50px}.note .pin{width:17px}.smile{width:43px;top:auto;right:3%;bottom:73px}.job{max-width:none;margin-bottom:19px}.year{font-size:12px;margin-right:2px}h2{margin:39px 0 28px;font-size:14px}.seam{height:22px}}
 @media(prefers-reduced-motion:reduce){.m{transition:none}}
 @media(min-width:1100px){.controls{left:auto;right:3%;transform:none}} @media(max-width:760px){h1{min-height:min(155px,33vw)}.note{margin-top:7px}.job{row-gap:9px}}
-</style><link rel=stylesheet href="fridge.css?v=2">
+</style><link rel=stylesheet href="fridge.css?v=3">
 <main><div class=seam></div><div class=handle></div>
 <details class="modes">
           <summary><span class="versions-icon" aria-hidden="true"></span>Versions</summary>
@@ -69,6 +70,7 @@ button svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-line
               <img src="../assets/fridge.svg" width="48" height="48" alt="">
               <span>Fridge poetry<small>Rearrange my résumé.</small></span>
             </span>
+            <button class="open-making" aria-haspopup="dialog" aria-controls="making">Made with AI<span>How it works <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></span></button>
           </nav>
         </details>
 <article><header>
@@ -105,7 +107,31 @@ button svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-line
 </article>
 <nav class="controls" aria-label="Magnet controls"><button id=shuffle><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>Shuffle</button><i></i><button id=reset><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 1 6"/></svg>Reset</button></nav>
 </main>
-<script src="magnets.js?v=2"></script><script src=alphabet.js></script><script>
+<dialog id="making" aria-labelledby="making-title">
+  <div class="making-bar">
+    <div><span class="red-dot"></span>Made with AI <span class="slash">/</span><span class="which">Fridge poetry</span></div>
+    <button id="close-making" aria-label="Close how it works"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button>
+  </div>
+  <div class="making-body">
+    <figure class="viewer">
+      <div id="sample-letter" role="img" aria-label="A red letter E"></div>
+      <figcaption role="group" aria-label="Build a letter magnet">
+        <button data-stage="0">Outline</button>
+        <button data-stage="1">Color</button>
+        <button data-stage="2">Depth</button>
+        <button data-stage="3">Magnet</button>
+      </figcaption>
+    </figure>
+    <h2 id="making-title" tabindex="-1" autofocus>My résumé,<br> in pieces.</h2>
+    <div class="making-copy">
+      <p>I asked Codex to turn my résumé into magnetic poetry. Then I asked for a white fridge and a satisfying little clack.</p>
+      <p>Try building the E. Your browser draws a few lines, thickens them, then stacks darker copies underneath. A highlight along the edge makes it look like molded plastic.</p>
+      <p>When you let go of a word, it snaps into the nearest open spot within reach. Your browser plays two tiny impacts eight milliseconds apart. That’s the clack.</p>
+      <p>Tap my photo to flip through poses GPT Image made from one headshot. <a href="../photo/?how">See the original and all 36 poses →</a></p>
+    </div>
+  </div>
+</dialog>
+<script src="magnets.js?v=2"></script><script src="alphabet.js?v=2"></script><script>
 const $=s=>document.querySelector(s), board=$('main')
 let seed=11
 function tile(parent,str,cls='',href=''){
@@ -253,4 +279,36 @@ $('#shuffle').onclick=()=>{
 }
 let width=innerWidth
 onresize=()=>{if(width!==innerWidth){width=innerWidth;resetAll()}}
+</script><script>
+const how=$('#making')
+function showStage(stage){
+ const sample=$('#sample-letter')
+ sample.replaceChildren(mold('E',colors[0],stage))
+ sample.dataset.stage=stage
+ sample.setAttribute('aria-label',['Line drawing of the E','Flat red E','Red E with a dark edge','Finished glossy E magnet'][stage])
+ for(const b of how.querySelectorAll('button[data-stage]'))b.setAttribute('aria-pressed',Number(b.dataset.stage)===stage)
+}
+for(const b of how.querySelectorAll('button[data-stage]'))b.onclick=()=>showStage(Number(b.dataset.stage))
+function explain(){
+ $('.modes').open=false
+ $('.modes summary').focus({preventScroll:true})
+ showStage(3)
+ how.showModal()
+ how.scrollTop=0
+}
+$('.open-making').onclick=explain
+$('#close-making').onclick=()=>how.close()
+how.onclick=e=>{
+ if(e.target!==how)return
+ const r=how.getBoundingClientRect()
+ if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)how.close()
+}
+how.onclose=()=>{
+ const url=new URL(location.href)
+ if(url.searchParams.has('how')){
+  url.searchParams.delete('how')
+  history.replaceState(history.state,'',url)
+ }
+}
+if(new URLSearchParams(location.search).has('how'))explain()
 </script></html>

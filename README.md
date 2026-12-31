@@ -59,3 +59,7 @@ is available during the sitting and on the finished print layout.
 and descriptions from the sitting. Each row represents one generated sheet.
 `prompts.json` holds the four original prompts, in sheet order. The reader
 inserts paragraph breaks for legibility. Copy prompt uses the original text.
+
+On Fridge poetry, [How it works](https://ezramechaber.com/fridge/?how)
+shows how the browser draws a letter, explains the snap and sound, and
+links to the portrait contact sheets.
