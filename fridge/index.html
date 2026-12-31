@@ -1,0 +1,237 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel="canonical" href="https://ezramechaber.com/fridge/">
+<link rel="stylesheet" href="../modes.css">
+<script defer src="../modes.js"></script>
+<title>Ezra Mechaber · Fridge Poetry</title>
+<style>
+@font-face{font-family:pen;src:url(pen.ttf)}
+*{box-sizing:border-box}
+body{margin:0;background:#769d94;color:#161612;overflow-x:hidden}
+main{position:relative;min-height:100svh;overflow:hidden;background:radial-gradient(ellipse at 27% 2%,#e7fff62e,transparent 60%),linear-gradient(105deg,#9ecbc0,#b4dbcf 29%,#abd4c9 66%,#94bfb5);box-shadow:inset 5px 0 10px #20433b69,inset -5px 0 10px #274e4566,inset 13px 0 8px #fff6,inset -13px 0 8px #fff4}
+main:before{content:'';position:absolute;inset:0;opacity:.15;pointer-events:none;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 190 190' xmlns='http://www.w3.org/2000/svg' width='190' height='190'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23000' filter='url(%23n)' opacity='1' d='M0 0h190v190H0z'/%3E%3C/svg%3E")}
+.seam{height:29px;background:linear-gradient(transparent,#24453e42 25%,#0e231e 37%,#162a27 53%,#608077 57%,#effffcc4 73%,transparent)}
+.handle{position:absolute;left:4%;top:132px;width:39px;height:344px;border-radius:50% / 7%;background:linear-gradient(90deg,#414746,#f2f7f5 8%,#b2b9b7 22%,#fbffff 38%,#ced5d1 55%,#7e8684 74%,#474c4a 85%,#cad2cd 96%,#464948);box-shadow:inset 0 5px 5px #fff,inset 0 -8px 7px #202421,6px 8px 6px #132e2640,16px 20px 15px #163b334d}
+.handle:after,.handle:before{content:'';position:absolute;inset:-6px -6px auto;height:42px;background:linear-gradient(90deg,#606967,#fff,#a7afac 24%,#fff 41%,#828984 82%,#e5e8e6);border-radius:50% 50% 20% 20%;box-shadow:inset 0 4px 4px white,inset 0 -4px 4px #383e3a,0 3px 3px #142522a1}
+.handle:after{top:auto;bottom:-6px;transform:scaleY(-1)}
+article{position:relative;width:min(850px,78%);margin:clamp(42px,6vh,78px) auto 0;padding-bottom:140px}
+header{width:68%}
+.line,h1,h2,.job,section{display:flex;flex-wrap:wrap;gap:7px 5px;align-items:center;margin:0}
+h1{font:bold clamp(44px,5vw,73px)/1 'Times New Roman',serif;gap:10px;margin-bottom:26px;letter-spacing:-.045em}
+.line,.job,section{font:22px/1.08 'Times New Roman',serif}
+.m{display:inline-block;position:relative;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:auto;cursor:grab;transform:translate(var(--x,0px),var(--y,0px)) rotate(var(--r,0deg));transition:transform .36s cubic-bezier(.2,.73,.3,1.14);outline-offset:5px}
+.tile{background:linear-gradient(165deg,#fffef7,#f8f6ed);border-radius:1px;padding:.13em .32em .15em;box-shadow:inset 0 1px white,inset 0 -1px #cecac1,0 1px #514f47,0 2px #302f2a,1px 3px 3px #1d29277a,3px 5px 7px #24393633}
+h1 .tile{padding:.02em .16em .09em}
+h1 .tile:first-child{--r:-3deg;top:-4px}
+h1 .tile:last-child{--r:1.4deg}
+a{color:inherit;text-decoration:none}
+a:hover{text-decoration:underline}
+.links{margin-top:22px;gap:13px;font-size:20px}
+.links a,h2 .tile{color:white;background:#242422;box-shadow:inset 0 1px #545450,0 2px #080806,2px 4px 5px #25393170}
+.links a{padding:5px 10px}
+.links a:after{content:' ↗';font:16px Arial}
+.photo{position:absolute;right:1%;top:4px;width:24%;padding:10px 10px 32px;--r:7deg;background:linear-gradient(120deg,#fffef9,#eeeae1);box-shadow:1px 2px 2px #0003,4px 8px 12px #183a3245}
+.photo div{aspect-ratio:1;background:url(../photo/media/sitting.webp) left top/300%}
+.pin{position:absolute;width:42px;aspect-ratio:1;border-radius:100%;top:-18px;left:27%;background:radial-gradient(circle at 33% 21%,#ffb2a3,#ff5141 15%,#e52013 60%,#aa110b 80%);box-shadow:inset 0 2px 2px #fff8,0 3px #7d140c,1px 5px 4px #0007,5px 9px 8px #0003}
+h2{margin:43px 0 21px;font: bold 16px/1.2 monospace;letter-spacing:.08em;text-transform:uppercase}
+h2 .tile{padding:6px 10px;--r:-3deg}
+.job{margin-bottom:15px;font-size:20px}
+.year{font:14px/1.4 monospace;margin-right:10px;padding:4px 7px}
+.org{font-weight:bold}
+.end{margin-right:9px}
+.note{position:absolute;right:0;top:332px;--r:-8deg;width:151px;background:linear-gradient(#f5da69,#ffea86 28%,#ffed93);font:29px/1 pen;text-align:center;padding:25px 5px 10px;box-shadow:0 1px 2px #0003,3px 7px 9px #17342a40}
+.note .pin{width:27px;top:-9px;filter:hue-rotate(214deg)}
+.note svg{display:block;width:77px;margin:6px auto}
+.smile{width:73px;position:absolute;right:4%;top:600px;--r:14deg;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 20%,#fff8a7,#ffda21 34%,#ffbe00 85%);box-shadow:inset 1px 2px 3px white,inset -1px -3px 4px #c88600,0 3px #80550c,3px 6px 6px #17282466}
+.m:focus-visible{outline:3px solid #1348a3}
+.m.drag{transition:none;cursor:grabbing;filter:drop-shadow(4px 9px 5px #12251e55)}
+.controls{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:999999;background:#252624;border-radius:60px;display:flex;box-shadow:0 3px 0 #111,1px 7px 13px #15312855;padding:5px;color:white;align-items:center}
+button{background:none;border:0;font:500 14px Arial;color:inherit;cursor:pointer;padding:10px 16px;display:flex;align-items:center;gap:8px;border-radius:30px}
+button:hover{background:#ffffff21}
+.controls i{height:18px;width:1px;background:#fff4}
+button svg{width:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1040px){.handle{width:27px}.note{width:126px;font-size:25px;top:305px}.job{font-size:18px;max-width:82%}.line,section{font-size:19px}.smile{right:2%}.photo{padding:7px 7px 24px}}
+@media(max-width:760px){.handle{display:none}article{width:87%;margin-top:32px}header{width:100%}h1{flex-direction:column;align-items:start;font-size:clamp(36px,9.6vw,52px);gap:5px}.photo{width:32%;max-width:146px;top:0;padding:5px 5px 18px}.pin{width:26px;top:-10px}.line,.job,section{font-size:17px;gap:6px 4px}.links{margin-top:18px}.note{width:93px;top:auto;right:1%;font-size:19px;padding:12px 0 2px;margin-top:17px}.note svg{width:50px}.note .pin{width:17px}.smile{width:43px;top:auto;right:3%;bottom:73px}.job{max-width:none;margin-bottom:19px}.year{font-size:12px;margin-right:2px}h2{margin:39px 0 28px;font-size:14px}.seam{height:22px}}
+@media(prefers-reduced-motion:reduce){.m{transition:none}}
+@media(min-width:1100px){.controls{left:auto;right:3%;transform:none}} @media(max-width:760px){h1{min-height:min(155px,33vw)}.note{margin-top:7px}.job{row-gap:9px}}
+</style><link rel=stylesheet href=fridge.css>
+<main><div class=seam></div><div class=handle></div>
+<details class="modes">
+          <summary><span class="versions-icon" aria-hidden="true"></span>Versions</summary>
+          <nav aria-label="Site versions">
+            <a href="../">
+              <img src="../assets/ezra-halftone.png" width="48" height="48" alt="">
+              <span>Profile<small>Bio, work and contact</small></span>
+            </a>
+            <a href="../photo/">
+              <img src="../assets/camera.jpg" width="48" height="48" alt="">
+              <span>Take my photo<small>You’re the photographer.</small></span>
+            </a>
+            <span aria-current="page">
+              <img src="../assets/fridge.svg" width="48" height="48" alt="">
+              <span>Fridge poetry<small>Rearrange my résumé.</small></span>
+            </span>
+          </nav>
+        </details>
+<article><header>
+<h1 aria-label="Ezra Mechaber"><div></div><div></div></h1>
+<div class=line id=bio></div>
+<div class="line links"><a class="m tile" href="mailto:contact@ezramechaber.com" style="--r:-2deg">Email me</a><a class="m tile" href="https://www.linkedin.com/in/ezra-mechaber" style="--r:2deg">LinkedIn</a></div>
+</header>
+<div class="m photo" role=button title="Tap for an outtake" aria-label="Change Ezra’s portrait from the Take my photo AI series"><div></div><i class=pin></i></div>
+<div class="m note"><i class=pin></i>Go ahead,<br>move things!<svg viewBox="0 0 85 36" fill=none stroke=currentColor stroke-width=2.6 stroke-linecap=round><path d="M78 3Q61 36 6 20M20 10L5 20 17 32"/></svg></div>
+<h2><span class="m tile">Work</span></h2>
+<div id=work></div>
+<div class="m smile" role=img aria-label="Smiley magnet"><svg viewBox="0 0 80 80"><ellipse cx="29" cy="31" rx="4" ry="9"/><ellipse cx="51" cy="31" rx="4" ry="9"/><path d="M17 44 Q39 82 63 44" stroke="black" stroke-width="4" stroke-linecap="round" fill="none"/></svg></div>
+<div class="m souvenir" role=img aria-label="Brooklyn Bridge souvenir magnet">
+<svg viewBox="0 0 180 126" xmlns="http://www.w3.org/2000/svg">
+<defs><clipPath id="arch"><path d="M10 100V62C10 -10 170 -10 170 62V100Z"/></clipPath></defs>
+<path fill="#fff3cc" stroke="#877956" d="M5 92V61C5 -18 175 -18 175 61V92L179 118Q90 129 1 118Z"/>
+<g clip-path="url(#arch)">
+<path fill="#5ac1c2" d="M0 0h180v120H0z"/>
+<circle fill="#ffd051" cx="109" cy="64" r="42"/>
+<circle fill="#fa6839" cx="109" cy="65" r="33"/>
+<path fill="#fff3cc" d="M13 39h18q6-9 11 0h11v2H13M120 44h13q5-8 11 0h24v2h-48"/>
+<g fill="#163653"><path d="M0 74h15V59h5V48h5v11h6v12h5V52h9v18h8v-9h4v-8h6v8h4v11h22V58h8v12h5V54h5v-7h4v7h4v15h7V57h5V45h3l2-17 2 17h3v12h5v9h4V51h9v20h6V60h15v30H0"/>
+<path fill="#4ba3ac" d="M0 75h180v25H0z"/>
+<path fill="#fff2cb" d="M12 77h22v2H12m66 2h24v2H78m34-6h10v2h-10m-82 4h15v2H30m98 0h35v2h-35"/>
+<path stroke="#ffedbe" stroke-width="1" fill-rule="evenodd" d="M46 89V28h3v-5h4v4h9v-4h4v4h9v-4h4v5h3v61zM53 76V45l5-7 4 7v31zm14 0V45l4-7 5 7v31z"/>
+<g fill="none" stroke="#132f47"><path stroke-width="2.5" d="M0 63Q27 61 49 29M79 29Q123 68 180 63M52 35Q24 69 0 68M81 36Q117 71 180 67"/>
+<path d="M17 59v12m7-16v16m7-21v20m7-26v26m52-30v31m8-27v27m8-22v21m8-17v18m8-16v17m8-15v15m8-13v14m8-12v12m8-12v12"/>
+<path stroke-width="5" d="M0 72Q64 66 180 74"/></g></g></g>
+<path fill="#112f48" d="M6 86Q90 80 174 86v28Q90 124 6 114Z"/>
+<text x="90" y="110" text-anchor="middle" font-family="Arial,sans-serif" font-size="25" font-weight="1000" letter-spacing="1" fill="#fff3ce" textLength="155" lengthAdjust="spacingAndGlyphs">BROOKLYN</text>
+<path d="M10 84V62C10 -10 170 -10 170 62V84" stroke="#163653" fill="none" stroke-width="4"/>
+</svg></div>
+<h2><span class="m tile">Education</span></h2><section></section>
+</article>
+<nav class="controls" aria-label="Magnet controls"><button id=shuffle><svg viewBox="0 0 24 24"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>Shuffle</button><i></i><button id=reset><svg viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 1 6"/></svg>Reset</button></nav>
+</main>
+<script src=magnets.js></script><script src=alphabet.js></script><script>
+const $=s=>document.querySelector(s), board=$('main')
+let seed=11
+function tile(parent,str,cls='',href=''){
+ const t=document.createElement(href?'a':'span')
+ t.textContent=str;t.className='m tile '+cls
+ if(href)t.href=href
+ t.style.setProperty('--r',Math.sin(++seed*23)*1.8+'deg')
+ parent.append(t);return t
+}
+for(let s of 'I’m a staff product manager at Figma. I live in Brooklyn, NY. I’ve followed my curiosity from the Obama White House to the ACLU, Bloomberg News and startups from Series A through IPO.'.split(' '))tile($('#bio'),s)
+for(const [year,org,job,url] of [
+['2025 – Now','Figma','Staff Product Manager','www.figma.com'],
+['2022 – 25','Bloomberg','Director of Product','www.bloomberg.com'],
+['2021 – 22','Noom','Director of Growth Product','www.noom.com'],
+['2019 – 21','Glitch','Product Manager','glitch.com'],
+['2017 – 19','ACLU','Deputy to Chief Digital Officer','www.aclu.org'],
+['2015 – 17','Precision Strategies','Principal','www.precisionstrategies.com'],
+['2011 – 15','Obama White House','Office of Digital Strategy']]){
+ const row=document.createElement('div');row.className='job';$('#work').append(row)
+ tile(row,year,'year')
+ const company=document.createElement('div'),role=document.createElement('div')
+ company.className='company';role.className='role';row.append(company,role)
+ org.split(' ').forEach((w,i,a)=>tile(company,w,'org'+(i===a.length-1?' end':''),url?'https://'+url+'/':''))
+ job.split(' ').forEach(w=>tile(role,w))
+}
+'Political Science and Religion, University of Rochester, 2011'.split(' ').forEach(w=>tile($('section'),w))
+const pieces=[...document.querySelectorAll('.m')]
+let z=10,drag=null,block=null
+function move(t,x,y){
+ const r=t.getBoundingClientRect(),b=board.getBoundingClientRect()
+ const clamp=(d,lo,hi)=>Math.min(hi,Math.max(lo,d))
+ t.x+=clamp(x,b.left-r.left+5,b.right-r.right-5)
+ t.y+=clamp(y,b.top-r.top+6,b.bottom-r.bottom-6)
+ t.style.setProperty('--x',t.x+'px');t.style.setProperty('--y',t.y+'px')
+}
+function resetAll(){for(const t of pieces){t.x=t.y=0;t.style.setProperty('--x','0px');t.style.setProperty('--y','0px');t.style.zIndex='';t.style.setProperty('--r',t.home)}}
+for(const t of pieces){
+ t.home=getComputedStyle(t).getPropertyValue('--r')||'0deg';t.tabIndex=0;t.draggable=false
+ t.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();let n=e.shiftKey?40:8;t.style.zIndex=++z;move(t,({ArrowLeft:-n,ArrowRight:n})[e.key]||0,({ArrowUp:-n,ArrowDown:n})[e.key]||0)}}
+}
+for(const piece of pieces){
+ piece.addEventListener('keyup',e=>{if(e.key.startsWith('Arrow'))clack(false)})
+}
+let pose=0
+function portrait(){
+ const [file,x,y]=[['sitting',0,0],['laugh',2,1],['laugh',0,2],['sitting',2,2],['laugh',1,0],['laugh',1,2]][++pose%6]
+ $('.photo div').style.backgroundImage='url(../photo/media/'+file+'.webp)'
+ $('.photo div').style.backgroundPosition=x*50+'% '+y*50+'%'
+}
+const photo=$('.photo')
+photo.addEventListener('keydown',e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();portrait()}})
+function start(t,x,y,id,touch){
+ if(drag)return
+ primeAudio();block=null;drag={t,x,y,id,touch}
+ if(touch)drag.timer=setTimeout(()=>{if(drag)lift()},220)
+}
+function lift(){
+ const {t}=drag;clearTimeout(drag.timer);block=t;t.classList.add('drag');t.style.zIndex=++z
+ Object.assign(drag,{origin:box(t),neighbors:pieces.filter(p=>p!==t).map(box),
+   bounds:board.getBoundingClientRect(),freeX:0,freeY:0,initialX:t.x,initialY:t.y})
+}
+function shift(x,y,event){
+ if(!drag)return
+ const {t}=drag,dx=x-drag.x,dy=y-drag.y
+ if(!block){
+ if(Math.hypot(dx,dy)<5)return
+ if(drag.touch&&Math.abs(dy)>Math.abs(dx)*1.1){finish();return}
+ lift()
+ }
+ if(event.cancelable)event.preventDefault()
+ drag.freeX+=dx;drag.freeY+=dy;attract(drag);drag.x=x;drag.y=y
+}
+function finish(drop=false){
+ if(!drag)return
+ clearTimeout(drag.timer);let {t}=drag
+ t.classList.remove('drag')
+ if(drop&&block)clack(!!drag.snap)
+ if(block&&!matchMedia('(prefers-reduced-motion:reduce)').matches)t.animate([{scale:1.045},{scale:.97,offset:.6},{scale:1}],{duration:155})
+ drag=null
+}
+for(const t of pieces){
+ t.onpointerdown=e=>{if(e.pointerType==='touch'||drag||e.button)return;start(t,e.pageX,e.pageY,e.pointerId,false);t.setPointerCapture(e.pointerId)}
+ t.onclick=e=>{if(block===t&&e.detail){e.preventDefault();return}if(t===photo)portrait()}
+ t.onpointermove=e=>{if(drag?.id===e.pointerId&&!drag.touch)shift(e.pageX,e.pageY,e)}
+ t.onpointerup=e=>{if(drag?.id===e.pointerId&&!drag.touch)finish(true)}
+ t.onlostpointercapture=e=>{if(drag?.id===e.pointerId&&!drag.touch)finish()}
+ t.addEventListener('touchstart',e=>{let p=e.touches[0];if(e.touches.length===1)start(t,p.pageX,p.pageY,p.identifier,true)},{passive:true})
+ t.addEventListener('touchmove',e=>{if(drag?.touch){const p=e.touches[0];shift(p.pageX,p.pageY,e)}},{passive:false})
+ t.ontouchend=()=>{if(drag?.touch)finish(true)}
+ t.ontouchcancel=()=>{if(drag?.touch)finish()}
+ t.oncontextmenu=e=>{if(drag?.touch)e.preventDefault()}
+}
+resetAll()
+$('#reset').onclick=()=>{resetAll();pose=-1;portrait()}
+$('#shuffle').onclick=()=>{
+ const ts=pieces.filter(t=>t.matches('#bio .tile,.job .tile,section .tile'))
+ const lines=new Map()
+ for(const t of ts){
+ const key=t.offsetTop+Math.round(t.offsetHeight/2)
+ let line=[...lines.keys()].find(k=>Math.abs(k-key)<6)
+ if(line===undefined)lines.set(line=key,[])
+ lines.get(line).push(t)
+ }
+ const order=ts.slice().sort((a,b)=>a.offsetWidth-b.offsetWidth)
+ const swaps=new Map()
+ for(let i=0;i<order.length;i+=7){
+ let g=order.slice(i,i+7),j=1+Math.floor(Math.random()*(g.length-1))
+ g.forEach((t,k)=>swaps.set(t,g[(k+j)%g.length]))
+ }
+ for(const line of lines.values()){
+ let targets=line.map(t=>swaps.get(t)),x=line[0].offsetLeft,y=line[0].offsetTop
+ const maxWidth=line[0].closest('#bio,.job,section').clientWidth-x
+ if(targets.reduce((w,t)=>w+t.offsetWidth+5,-5)>maxWidth){
+ targets=line.slice()
+ for(const t of line){const other=swaps.get(t);const inv=ts.find(a=>swaps.get(a)===t);swaps.set(inv,other);swaps.set(t,t)}
+ }
+ }
+ for(const line of lines.values()){
+ let targets=line.map(t=>swaps.get(t)),x=line[0].offsetLeft,y=line[0].offsetTop
+ for(let i=targets.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[targets[i],targets[j]]=[targets[j],targets[i]]}
+ let gap=Math.min(6,(line[0].closest('#bio,.job,section').clientWidth-x-targets.reduce((w,t)=>w+t.offsetWidth,0))/Math.max(1,targets.length-1))
+ for(const t of targets){
+ t.x=x-t.offsetLeft;t.y=y-t.offsetTop;t.style.setProperty('--x',t.x+'px');t.style.setProperty('--y',t.y+'px');t.style.setProperty('--r',(Math.random()-.5)*5+'deg');x+=t.offsetWidth+gap
+ }
+ }
+}
+let width=innerWidth
+onresize=()=>{if(width!==innerWidth){width=innerWidth;resetAll()}}
+</script></html>

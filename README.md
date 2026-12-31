@@ -1,6 +1,6 @@
 # ezramechaber.com
 
-A dependency-free personal site with two views. GitHub Pages serves the repository
+A dependency-free personal site with three views. GitHub Pages serves the repository
 root on ezramechaber.com. There is no build step.
 
 ## Preview
@@ -15,10 +15,17 @@ load the modules, read the images and fetch the shared profile.
   about text, jobs, education and contact links here. The photo view reads those
   sections through `photo/profile.js` and links back here if loading fails.
 - `photo/index.html` contains the prompts, short first-person bio and dialogs.
-  The two pages have distinct titles, canonical URLs and social previews.
+  The pages have distinct titles, canonical URLs and social previews.
 - `modes.css` styles the experience picker in the profile header, camera and
   finished page. Each directory has its own `style.css`. The picker is a native
   disclosure. `modes.js` adds Escape and outside-click dismissal.
+
+## Fridge poetry
+
+Open [Fridge poetry](http://localhost:8000/fridge/). Drag sideways or hold on
+touchscreens, or use the arrow keys with Shift for larger steps. The clack
+is synthesized locally with Web Audio. The portrait reuses the photo sheets.
+The handwritten note uses a subset of Caveat Bold under the SIL OFL.
 
 ## Take my photo
 
